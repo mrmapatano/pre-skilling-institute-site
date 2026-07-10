@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>About PSI | Pre-Skilling Institute</title>
+<meta name="description" content="The story behind PSI — why Abraham Mapatano and Ethan Wilkerson built it, how it relates to Mapatano & Company, and PSI's vision for national scale." />
+<link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="shared.css" />
+<style>
+/* Founders */
+.founder-split { display: grid; grid-template-columns: 360px 1fr; gap: 0; align-items: start; }
+.founder-photo-col { position: sticky; top: 90px; }
+.founder-photo-frame { position: relative; }
+.founder-photo-frame::before { content: ''; position: absolute; top: 20px; right: -20px; bottom: -20px; left: 20px; border: 1px solid rgba(184,146,42,0.25); z-index: 0; }
+.founder-photo-frame img { position: relative; z-index: 1; width: 100%; aspect-ratio: 3/4; object-fit: cover; object-position: top; filter: grayscale(20%); }
+.founder-photo-ph { position: relative; z-index: 1; width: 100%; aspect-ratio: 3/4; background: linear-gradient(135deg,#0d2240,#0a1628); display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,0.2); font-size: 0.75rem; text-align: center; }
+.founder-award { position: relative; z-index: 1; background: var(--gold); padding: 1.2rem 1.5rem; margin-top: 1px; }
+.founder-award-title { font-family: var(--serif); font-size: 0.95rem; font-weight: 600; color: var(--navy); }
+.founder-award-sub { font-size: 0.65rem; color: var(--navy); opacity: 0.7; letter-spacing: 0.08em; margin-top: 2px; }
+.founder-content-col { padding: 4rem 0 4rem 5rem; }
+.founder-name { font-family: var(--serif); font-size: 2.2rem; font-weight: 600; color: var(--navy); margin-bottom: 0.3rem; }
+.founder-role { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.5rem; }
+.founder-bio p { font-size: 0.92rem; color: var(--gray-600); line-height: 1.85; margin-bottom: 1.1rem; }
+.founder-bio strong { color: var(--navy); font-weight: 600; }
+.founder-divider { border: none; border-top: 1px solid var(--gray-100); margin: 3rem 0; }
+
+/* PSI vs M&C */
+.entity-split { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--gray-200); }
+.entity-card { padding: 3.5rem 3rem; }
+.entity-card-psi { background: var(--navy); }
+.entity-card-mc  { background: var(--white); }
+.entity-type { font-size: 0.62rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 0.8rem; }
+.entity-type-psi { color: var(--gold-light); }
+.entity-type-mc  { color: var(--gold); }
+.entity-name { font-family: var(--serif); font-size: 1.6rem; font-weight: 600; margin-bottom: 0.6rem; }
+.entity-name-psi { color: var(--white); }
+.entity-name-mc  { color: var(--navy); }
+.entity-tagline { font-size: 0.85rem; margin-bottom: 1.5rem; }
+.entity-tagline-psi { color: rgba(255,255,255,0.5); }
+.entity-tagline-mc  { color: var(--gray-400); }
+.entity-table { width: 100%; }
+.entity-table td { padding: 0.65rem 0; font-size: 0.8rem; border-bottom: 1px solid rgba(255,255,255,0.06); vertical-align: top; }
+.entity-card-mc .entity-table td { border-bottom-color: var(--gray-100); }
+.entity-table td:first-child { width: 120px; font-size: 0.65rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+.entity-table-psi td:first-child { color: rgba(255,255,255,0.3); }
+.entity-table-mc  td:first-child { color: var(--gray-400); }
+.entity-table-psi td:last-child { color: rgba(255,255,255,0.75); }
+.entity-table-mc  td:last-child { color: var(--navy); }
+
+/* Mission / values */
+.values-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1px; background: var(--gray-200); }
+.value-card { background: var(--white); padding: 2.5rem 2rem; border-top: 3px solid transparent; transition: border-color 0.3s; }
+.value-card:hover { border-top-color: var(--gold); }
+.value-num { font-family: var(--serif); font-size: 2.5rem; font-weight: 700; color: var(--gray-100); line-height: 1; margin-bottom: 0.8rem; }
+.value-title { font-family: var(--serif); font-size: 1.1rem; font-weight: 600; color: var(--navy); margin-bottom: 0.5rem; }
+.value-body { font-size: 0.83rem; color: var(--gray-400); line-height: 1.75; }
+
+/* Roadmap */
+.roadmap { display: grid; grid-template-columns: repeat(3,1fr); gap: 1px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.06); }
+.road-item { padding: 3rem 2.5rem; background: rgba(10,22,40,0.9); position: relative; }
+.road-item::after { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 2px; background: linear-gradient(90deg,var(--gold),transparent); }
+.road-phase { font-size: 0.62rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.8rem; }
+.road-title { font-family: var(--serif); font-size: 1.15rem; font-weight: 600; color: var(--white); margin-bottom: 0.8rem; }
+.road-body { font-size: 0.8rem; color: rgba(255,255,255,0.4); line-height: 1.75; }
+
+/* Contact */
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+.contact-info { background: var(--navy); padding: 5rem 4rem; }
+.contact-info h2 { font-family: var(--serif); font-size: clamp(1.8rem,3vw,2.5rem); font-weight: 600; color: var(--white); margin-bottom: 1rem; }
+.contact-info p { font-size: 0.9rem; color: rgba(255,255,255,0.5); line-height: 1.8; margin-bottom: 2rem; }
+.contact-rows { display: flex; flex-direction: column; gap: 1.5rem; }
+.contact-row { display: flex; gap: 1rem; align-items: flex-start; }
+.contact-icon { width: 40px; height: 40px; background: rgba(184,146,42,0.15); display: flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; }
+.contact-detail strong { display: block; font-size: 0.75rem; color: var(--white); font-weight: 600; letter-spacing: 0.06em; margin-bottom: 0.2rem; }
+.contact-detail span { font-size: 0.82rem; color: rgba(255,255,255,0.5); }
+.contact-ctas { background: var(--off-white); padding: 5rem 4rem; display: flex; flex-direction: column; justify-content: center; gap: 1.2rem; }
+.contact-cta-item { border: 1px solid var(--gray-200); padding: 2rem; background: var(--white); transition: border-color 0.2s, box-shadow 0.2s; }
+.contact-cta-item:hover { border-color: var(--gold); box-shadow: 0 8px 30px rgba(10,22,40,0.08); }
+.cta-item-title { font-family: var(--serif); font-size: 1rem; font-weight: 600; color: var(--navy); margin-bottom: 0.3rem; }
+.cta-item-desc { font-size: 0.78rem; color: var(--gray-400); line-height: 1.5; margin-bottom: 1rem; }
+.cta-item-link { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); }
+
+@media (max-width: 1024px) {
+  .founder-split { grid-template-columns: 1fr; }
+  .founder-photo-col { position: static; }
+  .founder-content-col { padding: 2rem 0 0; }
+  .entity-split { grid-template-columns: 1fr; }
+  .values-grid { grid-template-columns: 1fr 1fr; }
+  .roadmap { grid-template-columns: 1fr; }
+  .contact-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .values-grid { grid-template-columns: 1fr; }
+  .contact-info, .contact-ctas { padding: 3rem 2rem; }
+}
+</style>
+</head>
+<body>
+
+<nav id="nav"><div class="nav-wrap">
+  <a href="index.html" class="nav-brand"><div class="brand-mark">PSI</div><div class="brand-text">The Pre-Skilling Institute<small>Colorado State University</small></div></a>
+  <nav class="nav-links">
+    <a href="index.html">Home</a><a href="problem.html">The Problem</a><a href="model.html">How It Works</a>
+    <a href="curriculum.html">Curriculum</a><a href="research.html">Research</a><a href="partners.html">Partners</a>
+    <a href="about.html">About</a><a href="about.html#contact" class="nav-cta-link">Get Involved</a>
+  </nav>
+  <button class="hamburger" id="hamburger" onclick="toggleMob()"><span></span><span></span><span></span></button>
+</div></nav>
+<div class="mob-menu" id="mob-menu">
+  <a href="index.html">Home</a><a href="problem.html">The Problem</a><a href="model.html">How It Works</a>
+  <a href="curriculum.html">Curriculum</a><a href="research.html">Research</a><a href="partners.html">Partners</a>
+  <a href="about.html">About</a><a href="about.html#contact">Get Involved</a>
+</div>
+
+<section class="page-hero">
+  <div class="page-hero-grid"></div><div class="page-hero-glow"></div>
+  <div class="wrap">
+    <div class="page-hero-content">
+      <span class="eyebrow eyebrow-white fade-up">About PSI</span>
+      <h1 class="h1 fade-up d1">Built by Students<br>Who Saw the Gap<br>and Decided to Close It.</h1>
+      <p class="lead lead-white fade-up d2" style="margin-top:1rem;">The Pre-Skilling Institute was conceived at Colorado State University by two economics students who lived the structural problem firsthand — and built a rigorous, data-backed solution.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOUNDERS -->
+<section class="section">
+  <div class="wrap">
+    <div style="margin-bottom:4rem;" class="fade-up">
+      <span class="gold-rule"></span>
+      <span class="eyebrow">The Founders</span>
+    </div>
+
+    <!-- Abraham -->
+    <div class="founder-split fade-up" style="margin-bottom:5rem;">
+      <div class="founder-photo-col">
+        <div class="founder-photo-frame">
+          <!-- Save headshot as assets/abraham-headshot.jpg -->
+          <div class="founder-photo-ph">📷 abraham-headshot.jpg<br><small>Save to assets/</small></div>
+        </div>
+        <div class="founder-award">
+          <div class="founder-award-title">★ Rising Star 2026</div>
+          <div class="founder-award-sub">Innovation &amp; Entrepreneurship · MURALS · CSU</div>
+        </div>
+      </div>
+      <div class="founder-content-col">
+        <div class="founder-name">Abraham Mapatano</div>
+        <div class="founder-role">Co-Founder &amp; Lead Researcher · CEO, Mapatano &amp; Company</div>
+        <div class="founder-bio">
+          <p>Abraham Mapatano is an Economics Honors student at Colorado State University's City College of Business in Fort Collins, Colorado. He is the founder and CEO of <strong>Mapatano &amp; Company</strong>, a marketing and automation agency serving HVAC, trades, and service businesses across Colorado and beyond.</p>
+          <p>Abraham developed the Pre-Skilling Institute out of a lived understanding of the structural barriers that prevent talented students — especially first-generation students and students from underrepresented communities — from accessing meaningful professional experience before graduation. He saw the gap not as a student failure, but as a systems failure, and designed PSI to interrupt it at the source.</p>
+          <p>At MURALS 2026, Abraham co-presented the PSI research paper to a panel of faculty and peer reviewers, earning a <strong>perfect score of 16/16</strong> and the <strong>Innovation &amp; Entrepreneurship Rising Star Award</strong> — one of the highest student research distinctions at CSU.</p>
+          <p>Abraham's work sits at the intersection of economic research, workforce policy, and entrepreneurship. He brings to PSI not just the academic rigor of his economics training but the operational experience of having built and run a real business while still enrolled — making him uniquely equipped to design a system that bridges theory and production.</p>
+          <p><strong>The Pre-Skilling Institute is the nonprofit extension of everything Abraham has learned building Mapatano &amp; Company</strong> — a system designed so that every student can access the same early professional experience he had to build from scratch.</p>
+        </div>
+      </div>
+    </div>
+
+    <hr class="founder-divider" />
+
+    <!-- Ethan -->
+    <div class="founder-split fade-up">
+      <div class="founder-photo-col">
+        <div class="founder-photo-frame">
+          <!-- Save headshot as assets/ethan-headshot.jpg -->
+          <div class="founder-photo-ph">📷 ethan-headshot.jpg<br><small>Save to assets/</small></div>
+        </div>
+        <div class="founder-award">
+          <div class="founder-award-title">★ Rising Star 2026</div>
+          <div class="founder-award-sub">Innovation &amp; Entrepreneurship · MURALS · CSU</div>
+        </div>
+      </div>
+      <div class="founder-content-col">
+        <div class="founder-name">Ethan Wilkerson</div>
+        <div class="founder-role">Co-Founder &amp; Research Partner · CSU City College of Business</div>
+        <div class="founder-bio">
+          <p>Ethan Wilkerson is a student at Colorado State University's City College of Business, co-author of the Pre-Skilling Institute research paper, and co-recipient of the Rising Star Award at the 2026 MURALS Symposium.</p>
+          <p>Ethan brought methodological rigor and collaborative depth to the research process — co-developing the three-layer production model, contributing to the data analysis underpinning the paper's key findings, and co-presenting to a live academic audience at MURALS.</p>
+          <p>As a co-founder of PSI, Ethan represents the student perspective that the institute is designed to serve: a talented, motivated university student who recognized that the credential-only pathway was insufficient for the modern labor market and committed to building something better.</p>
+          <p>Ethan's role in PSI's next phase is to continue contributing to the research agenda — helping develop the post-pilot outcome tracking framework that will measure PSI graduates' 12–24 month career trajectories and build the evidentiary base for national scaling.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MISSION -->
+<section class="section section-off">
+  <div class="wrap">
+    <div style="max-width:700px;margin-bottom:3rem;" class="fade-up">
+      <span class="gold-rule"></span>
+      <span class="eyebrow">Mission &amp; Values</span>
+      <h2 class="h2">What PSI Stands For</h2>
+    </div>
+    <div class="values-grid fade-up d1">
+      <div class="value-card">
+        <div class="value-num">01</div>
+        <div class="value-title">Production Over Performance</div>
+        <p class="value-body">PSI measures students by what they produce — not how they perform in controlled academic environments. Real work, real output, real accountability. Everything else is secondary.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-num">02</div>
+        <div class="value-title">Equity by Design</div>
+        <p class="value-body">PSI was built to be most valuable to the students the system has most failed: first-generation students, students from underrepresented communities, students who can't rely on family networks to open career doors. Early intervention. Real income. Real access.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-num">03</div>
+        <div class="value-title">Systems Thinking</div>
+        <p class="value-body">Individual solutions don't fix structural problems. PSI addresses the education-to-employment gap at the systems level — aligning student, employer, and institutional incentives simultaneously rather than optimizing for any one party.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-num">04</div>
+        <div class="value-title">Evidence Over Ideology</div>
+        <p class="value-body">Every element of PSI's model is grounded in data — labor market research, employment outcome studies, employer cost analysis. The model was tested against academic peer review before it was proposed as policy. Evidence first, always.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-num">05</div>
+        <div class="value-title">Complements Education</div>
+        <p class="value-body">PSI does not compete with universities. It completes what they started. Academic knowledge is necessary — PSI adds the production layer that transforms knowledge into demonstrated capability. Together, they create work-ready graduates.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-num">06</div>
+        <div class="value-title">Scalable by Design</div>
+        <p class="value-body">PSI is built as a national workforce infrastructure layer from day one. Every element of the model — the three-layer architecture, the curriculum structure, the employer partner framework — is designed to replicate across institutions without losing fidelity.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PSI vs M&C -->
+<section class="section">
+  <div class="wrap">
+    <div style="max-width:700px;margin-bottom:3rem;" class="fade-up">
+      <span class="gold-rule"></span>
+      <span class="eyebrow">Structure</span>
+      <h2 class="h2">PSI &amp; Mapatano &amp; Company: Two Distinct Entities</h2>
+      <p class="lead" style="margin-top:0.8rem;">PSI is a nonprofit. Mapatano &amp; Company is a for-profit agency. They share a founder, a mission alignment, and an operational relationship — but they are legally, financially, and strategically distinct.</p>
+    </div>
+    <div class="entity-split fade-up d1">
+      <div class="entity-card entity-card-psi">
+        <div class="entity-type entity-type-psi">Nonprofit Organization</div>
+        <div class="entity-name entity-name-psi">The Pre-Skilling Institute</div>
+        <div class="entity-tagline entity-tagline-psi">Public benefit. Solving structural unemployment.</div>
+        <table class="entity-table entity-table-psi">
+          <tr><td>Purpose</td><td>Create public benefit — solve structural unemployment by pre-skilling students before they enter the labor market</td></tr>
+          <tr><td>Owns</td><td>Pre-Skilling curriculum, workforce pathway frameworks, research and whitepapers, student training programs, apprenticeship pipeline standards, PSI brand</td></tr>
+          <tr><td>Serves</td><td>Students, educators, workforce boards, policymakers, communities</td></tr>
+          <tr><td>Funded by</td><td>Grants, donations, government, universities, unions — students do NOT pay</td></tr>
+          <tr><td>IP Type</td><td>Educational, research, public-benefit intellectual property</td></tr>
+          <tr><td>IRS Status</td><td>501(c)(3) nonprofit (target structure)</td></tr>
+        </table>
+      </div>
+      <div class="entity-card entity-card-mc">
+        <div class="entity-type entity-type-mc">For-Profit Agency</div>
+        <div class="entity-name entity-name-mc">Mapatano &amp; Company</div>
+        <div class="entity-tagline entity-tagline-mc">Commercial operations. Marketing, automation, and revenue growth.</div>
+        <table class="entity-table entity-table-mc">
+          <tr><td>Purpose</td><td>Sell, scale, and commercialize automation, marketing, SaaS, and revenue systems that help businesses grow</td></tr>
+          <tr><td>Owns</td><td>Automation systems, SaaS platform, client delivery playbooks, paid ads and CRM infrastructure, agency processes, all client data</td></tr>
+          <tr><td>Serves</td><td>Small businesses, trade companies, unions (as commercial clients), mid-market service companies</td></tr>
+          <tr><td>Funded by</td><td>Paying clients — monthly/annual retainers for automation, marketing, CRM, and growth services</td></tr>
+          <tr><td>IP Type</td><td>Commercial, proprietary, monetizable intellectual property</td></tr>
+          <tr><td>Structure</td><td>LLC / For-profit entity registered in Colorado</td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="fade-up d2" style="background:var(--off-white);padding:2rem 2.5rem;margin-top:1px;border-left:3px solid var(--gold);">
+      <p style="font-size:0.88rem;color:var(--gray-600);line-height:1.8;"><strong style="color:var(--navy);">The Relationship:</strong> M&amp;C may serve as an initial employer partner for PSI — providing live projects for student work. PSI graduates may have a pathway to M&amp;C employment. Both entities strengthen each other without conflating their missions or finances. This is the same model used by world-class hybrid institutions — a nonprofit mission arm and a for-profit commercial arm operating in legal, financial, and operational clarity.</p>
+    </div>
+  </div>
+</section>
+
+<!-- VISION / ROADMAP -->
+<section class="section section-dark">
+  <div class="wrap">
+    <div style="max-width:700px;margin:0 auto 3rem;text-align:center;" class="fade-up">
+      <span class="gold-rule" style="margin:0 auto 1.2rem;"></span>
+      <span class="eyebrow eyebrow-white">The Vision</span>
+      <h2 class="h2 h2-white">Starting at CSU. Scaling to Every University.</h2>
+      <p class="lead lead-white" style="margin-top:0.8rem;">PSI is designed as national workforce infrastructure — a standardized, university-embedded production system that makes work-readiness a graduation standard, not an exception.</p>
+    </div>
+    <div class="roadmap fade-up d1">
+      <div class="road-item">
+        <div class="road-phase">Phase One · 2026–2027</div>
+        <div class="road-title">Prove at CSU</div>
+        <p class="road-body">Launch the pilot at CSU's City College of Business. Secure faculty advisory board. Win competition funding. Graduate the inaugural cohort. Track 12-month outcomes. Build the evidence base.</p>
+      </div>
+      <div class="road-item">
+        <div class="road-phase">Phase Two · 2027–2029</div>
+        <div class="road-title">Expand Regionally</div>
+        <p class="road-body">Based on demonstrated outcomes, expand PSI to 3–5 partner institutions across Colorado and the Mountain West. Develop the university partnership playbook. Begin grant fundraising from major foundations.</p>
+      </div>
+      <div class="road-item">
+        <div class="road-phase">Phase Three · 2029+</div>
+        <div class="road-title">Scale Nationally</div>
+        <p class="road-body">Deploy PSI as a national workforce infrastructure layer across public universities. Operate a proven, replicable system. Make production-before-graduation a national graduation standard. Become the pre-skilling movement's origin point.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section" id="contact">
+  <div class="wrap">
+    <div class="contact-grid fade-up">
+      <div class="contact-info">
+        <span class="eyebrow" style="color:var(--gold-light);margin-bottom:1.5rem;">Get Involved</span>
+        <h2>Let's Build This Together</h2>
+        <p>Whether you're a university administrator, an employer, a foundation program officer, a student, or a government agency — there is a role for you in building the pre-skilling movement. Reach out to explore how PSI can serve your mission.</p>
+        <div class="contact-rows">
+          <div class="contact-row">
+            <div class="contact-icon">✉️</div>
+            <div class="contact-detail">
+              <strong>Email</strong>
+              <span><a href="mailto:mr.mapatano16@gmail.com" style="color:rgba(255,255,255,0.5);">mr.mapatano16@gmail.com</a></span>
+            </div>
+          </div>
+          <div class="contact-row">
+            <div class="contact-icon">🏛</div>
+            <div class="contact-detail">
+              <strong>Institution</strong>
+              <span>Colorado State University · City College of Business · Fort Collins, CO</span>
+            </div>
+          </div>
+          <div class="contact-row">
+            <div class="contact-icon">📅</div>
+            <div class="contact-detail">
+              <strong>Pilot Launch</strong>
+              <span>Spring 2027 · Applications opening Fall 2026</span>
+            </div>
+          </div>
+          <div class="contact-row">
+            <div class="contact-icon">🏆</div>
+            <div class="contact-detail">
+              <strong>Recognition</strong>
+              <span>MURALS Rising Star 2026 · Perfect Score 16/16</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="contact-ctas">
+        <p class="eyebrow" style="margin-bottom:0.5rem;">Ways to Engage</p>
+        <div class="contact-cta-item">
+          <div class="cta-item-title">University Partnership</div>
+          <p class="cta-item-desc">Bring PSI to your institution — as a pilot program, a Signature Experience, or a formal academic partnership. We'll work with your faculty and experiential learning team.</p>
+          <a href="mailto:mr.mapatano16@gmail.com?subject=University Partnership Inquiry" class="cta-item-link">Reach out →</a>
+        </div>
+        <div class="contact-cta-item">
+          <div class="cta-item-title">Employer Partner</div>
+          <p class="cta-item-desc">Receive live project support from motivated PSI students, reduce hiring risk, and build your talent pipeline before graduation. Sponsor a cohort or participate as a project partner.</p>
+          <a href="mailto:mr.mapatano16@gmail.com?subject=Employer Partner Inquiry" class="cta-item-link">Reach out →</a>
+        </div>
+        <div class="contact-cta-item">
+          <div class="cta-item-title">Funder or Foundation</div>
+          <p class="cta-item-desc">PSI sits at the intersection of workforce equity, economic mobility, AI preparedness, and higher education reform. We'd love to share our research and pilot plans with aligned funders.</p>
+          <a href="mailto:mr.mapatano16@gmail.com?subject=Funding Inquiry" class="cta-item-link">Reach out →</a>
+        </div>
+        <div class="contact-cta-item">
+          <div class="cta-item-title">Student or Mentor</div>
+          <p class="cta-item-desc">Interested in PSI's inaugural cohort, or in mentoring students through the program? Applications for the Spring 2027 pilot will open in Fall 2026.</p>
+          <a href="mailto:mr.mapatano16@gmail.com?subject=Student or Mentor Inquiry" class="cta-item-link">Reach out →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="footer"><div class="wrap">
+  <div class="footer-grid">
+    <div><div class="footer-brand-wrap"><div class="footer-mark">PSI</div><div class="footer-brand-text">The Pre-Skilling Institute<small>Colorado State University</small></div></div><p class="footer-desc">Transforming education into production before graduation. A nonprofit by Abraham Mapatano and Ethan Wilkerson.</p></div>
+    <div class="footer-col"><h4>Explore</h4><ul><li><a href="problem.html">The Problem</a></li><li><a href="model.html">How It Works</a></li><li><a href="curriculum.html">Curriculum</a></li><li><a href="research.html">Research</a></li></ul></div>
+    <div class="footer-col"><h4>Organization</h4><ul><li><a href="partners.html">Partners</a></li><li><a href="about.html">About</a></li><li><a href="about.html#contact">Contact</a></li></ul></div>
+    <div class="footer-col"><h4>Contact</h4><ul><li><a href="mailto:mr.mapatano16@gmail.com">Email Abraham</a></li><li><a href="about.html#contact">University Partners</a></li><li><a href="about.html#contact">Employer Partners</a></li><li><a href="about.html#contact">Funders</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><p>© 2026 The Pre-Skilling Institute · Abraham Mapatano &amp; Ethan Wilkerson</p><p>CSU City College of Business · Economics Honors Program</p></div>
+</div></footer>
+<script src="shared.js"></script>
+</body>
+</html>

@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>The Problem | Pre-Skilling Institute</title>
+<meta name="description" content="A deep dive into the structural unemployment crisis facing graduates — the data, the root causes, and why current solutions fall short." />
+<link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="shared.css" />
+<style>
+.big-quote { font-family: var(--serif); font-size: clamp(1.8rem, 3.5vw, 3rem); font-weight: 600; color: var(--navy); line-height: 1.25; }
+.big-quote em { font-style: italic; color: var(--gold); }
+
+/* Data Visualization */
+.bar-visual { margin: 3rem 0; }
+.bar-row { display: flex; align-items: center; gap: 1.5rem; margin-bottom: 1.2rem; padding-bottom: 1.2rem; border-bottom: 1px solid var(--gray-100); }
+.bar-label { width: 220px; flex-shrink: 0; font-size: 0.82rem; color: var(--gray-600); font-weight: 500; }
+.bar-track { flex: 1; height: 6px; background: var(--gray-100); position: relative; }
+.bar-fill { position: absolute; top: 0; left: 0; height: 100%; width: 0; transition: width 1.2s cubic-bezier(0.25,1,0.5,1); }
+.bar-fill-gold { background: var(--gold); }
+.bar-fill-navy { background: var(--navy); }
+.bar-fill-red  { background: #C0504D; }
+.bar-fill-teal { background: #4BB8A8; }
+.bar-val { font-family: var(--serif); font-size: 1.1rem; font-weight: 700; color: var(--navy); width: 60px; flex-shrink: 0; text-align: right; }
+
+/* Why it fails cards */
+.fail-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 1px; background: var(--gray-200); }
+.fail-card { background: var(--white); padding: 2.5rem 1.8rem; border-top: 3px solid var(--gray-100); transition: border-color 0.3s; }
+.fail-card:hover { border-top-color: var(--gold); }
+.fail-icon { font-size: 1.8rem; margin-bottom: 1rem; }
+.fail-title { font-family: var(--serif); font-size: 1.1rem; font-weight: 600; color: var(--navy); margin-bottom: 0.7rem; }
+.fail-body { font-size: 0.82rem; color: var(--gray-400); line-height: 1.75; }
+.fail-x { display: inline-block; background: #fef2f2; color: #C0504D; font-size: 0.65rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; padding: 0.25rem 0.6rem; margin-bottom: 0.8rem; }
+
+/* Forces section */
+.forces-list { display: flex; flex-direction: column; gap: 1px; background: var(--gray-200); }
+.force-item { background: var(--white); padding: 2.5rem; display: grid; grid-template-columns: 80px 1fr; gap: 2rem; align-items: start; transition: background 0.2s; }
+.force-item:hover { background: var(--off-white); }
+.force-number { font-family: var(--serif); font-size: 2.8rem; font-weight: 700; color: var(--gray-100); line-height: 1; }
+.force-content h3 { font-family: var(--serif); font-size: 1.2rem; font-weight: 600; color: var(--navy); margin-bottom: 0.6rem; }
+.force-content p { font-size: 0.88rem; color: var(--gray-600); line-height: 1.8; }
+
+/* AI section */
+.ai-split { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+.ai-data-box { background: var(--navy); padding: 3rem; }
+.ai-data-row { display: flex; justify-content: space-between; align-items: center; padding: 1rem 0; border-bottom: 1px solid rgba(255,255,255,0.06); }
+.ai-data-row:last-child { border-bottom: none; }
+.ai-data-year { font-size: 0.75rem; color: rgba(255,255,255,0.4); font-weight: 500; }
+.ai-data-pct { font-family: var(--serif); font-size: 1.3rem; font-weight: 700; color: var(--gold-light); }
+.ai-data-bar-wrap { flex: 1; margin: 0 1.5rem; height: 3px; background: rgba(255,255,255,0.08); position: relative; }
+.ai-data-bar { position: absolute; top: 0; left: 0; height: 100%; background: var(--gold); transition: width 1.2s ease; }
+
+@media (max-width: 900px) {
+  .fail-grid { grid-template-columns: 1fr 1fr; }
+  .ai-split { grid-template-columns: 1fr; }
+  .force-item { grid-template-columns: 60px 1fr; gap: 1.2rem; }
+}
+@media (max-width: 600px) {
+  .fail-grid { grid-template-columns: 1fr; }
+  .bar-label { width: 140px; font-size: 0.75rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav"><div class="nav-wrap">
+  <a href="index.html" class="nav-brand"><div class="brand-mark">PSI</div><div class="brand-text">The Pre-Skilling Institute<small>Colorado State University</small></div></a>
+  <nav class="nav-links">
+    <a href="index.html">Home</a><a href="problem.html">The Problem</a><a href="model.html">How It Works</a>
+    <a href="curriculum.html">Curriculum</a><a href="research.html">Research</a><a href="partners.html">Partners</a>
+    <a href="about.html">About</a><a href="about.html#contact" class="nav-cta-link">Get Involved</a>
+  </nav>
+  <button class="hamburger" id="hamburger" onclick="toggleMob()"><span></span><span></span><span></span></button>
+</div></nav>
+<div class="mob-menu" id="mob-menu">
+  <a href="index.html">Home</a><a href="problem.html">The Problem</a><a href="model.html">How It Works</a>
+  <a href="curriculum.html">Curriculum</a><a href="research.html">Research</a><a href="partners.html">Partners</a>
+  <a href="about.html">About</a><a href="about.html#contact">Get Involved</a>
+</div>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <div class="page-hero-grid"></div><div class="page-hero-glow"></div>
+  <div class="wrap">
+    <div class="page-hero-content">
+      <span class="eyebrow eyebrow-white fade-up">The Challenge</span>
+      <h1 class="h1 fade-up d1">A Structural Crisis<br>in the Labor Market</h1>
+      <p class="lead lead-white fade-up d2" style="margin-top:1rem;">This is not a failure of effort or intelligence. The education-to-employment pipeline has a fundamental design flaw — and the data proves it.</p>
+    </div>
+  </div>
+</section>
+
+<!-- THE CORE ARGUMENT -->
+<section class="section">
+  <div class="wrap">
+    <div class="split fade-up">
+      <div>
+        <span class="gold-rule"></span>
+        <span class="eyebrow">Root Cause</span>
+        <p class="big-quote">The dominant model trains people <em>after</em> they enter the workforce — not before.</p>
+        <div style="margin-top:2rem;" class="body-text">
+          <p>Every year, millions of students graduate with degrees but without the applied skills, judgment, or professional readiness required to contribute immediately in the workforce. As a result, many experience underemployment or prolonged job searches — particularly in white-collar roles — despite significant investment in higher education.</p>
+          <p>At the same time, employers across industries spend billions annually on retraining, onboarding, and correcting skill gaps in entry-level hires. Critical sectors report labor shortages even as educated talent remains underutilized.</p>
+          <p><strong>This is a systems failure, not an individual one.</strong> The system was designed for an era when a diploma alone signaled competence. That era is over.</p>
+        </div>
+      </div>
+      <div>
+        <div style="background:var(--off-white);padding:3rem;">
+          <p class="eyebrow" style="margin-bottom:1.5rem;">The Numbers</p>
+          <div class="bar-visual">
+            <div class="bar-row">
+              <div class="bar-label">Graduates underemployed at 1 yr</div>
+              <div class="bar-track"><div class="bar-fill bar-fill-red" data-w="46"></div></div>
+              <div class="bar-val" style="color:#C0504D;">46%</div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-label">Black recent grad unemployment</div>
+              <div class="bar-track"><div class="bar-fill bar-fill-red" data-w="52"></div></div>
+              <div class="bar-val" style="color:#C0504D;">52%</div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-label">Skills-path employment rate</div>
+              <div class="bar-track"><div class="bar-fill bar-fill-teal" data-w="51.5"></div></div>
+              <div class="bar-val" style="color:#4BB8A8;">51.5%</div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-label">Degree-only employment at 18mo</div>
+              <div class="bar-track"><div class="bar-fill bar-fill-red" data-w="55"></div></div>
+              <div class="bar-val" style="color:#C0504D;">45%</div>
+            </div>
+            <div class="bar-row" style="border:none;">
+              <div class="bar-label">Grads working in studied field</div>
+              <div class="bar-track"><div class="bar-fill bar-fill-red" data-w="30"></div></div>
+              <div class="bar-val" style="color:#C0504D;">30%</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- THREE FORCES -->
+<section class="section section-off">
+  <div class="wrap">
+    <div style="max-width:680px;margin-bottom:3.5rem;" class="fade-up">
+      <span class="gold-rule"></span>
+      <span class="eyebrow">Root Causes</span>
+      <h2 class="h2">Three Converging Forces Creating the Crisis</h2>
+    </div>
+    <div class="forces-list fade-up d1">
+      <div class="force-item">
+        <div class="force-number">01</div>
+        <div class="force-content">
+          <h3>Misaligned Institutional Incentives</h3>
+          <p>Universities are rewarded for enrollment and graduation rates — not employment outcomes. Faculty are evaluated on research and publication, not student career readiness. The incentive structure rewards credential production, not professional preparation. Institutions have little systemic motivation to solve the employment gap they create.</p>
+        </div>
+      </div>
+      <div class="force-item">
+        <div class="force-number">02</div>
+        <div class="force-content">
+          <h3>Constrained Employer Demand for Untrained Graduates</h3>
+          <p>Employers face increasing competitive pressure and cannot afford extended onboarding ramp times. The average cost to hire and train a new employee is $4,700 — and it takes 26 weeks before they reach productive performance. This creates a paradox: companies need talent but can't afford to build it from scratch in entry-level hires. Many have raised the bar to mid-level expectations for junior roles.</p>
+        </div>
+      </div>
+      <div class="force-item">
+        <div class="force-number">03</div>
+        <div class="force-content">
+          <h3>Systemic Failure in Workforce Readiness Infrastructure</h3>
+          <p>The systems designed to bridge education and work — internships, career centers, co-op programs — are insufficient at scale. Internships are often short-term, unpaid, observational, and disconnected from real accountability. Career centers are underfunded and understaffed. The infrastructure was built for a slower-moving labor market that no longer exists.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AI ACCELERATION -->
+<section class="section">
+  <div class="wrap">
+    <div class="ai-split">
+      <div class="fade-up">
+        <span class="gold-rule"></span>
+        <span class="eyebrow">The Accelerant</span>
+        <h2 class="h2">AI Is Not the Cause — But It Is the Accelerator</h2>
+        <div class="body-text" style="margin-top:1.2rem;">
+          <p>Artificial intelligence is reorganizing the skills landscape faster than traditional curriculum cycles can respond. Entry-level roles that once served as on-ramps to professional careers are being automated. The skills required for remaining roles are shifting rapidly — from task execution to judgment, integration, and tool fluency.</p>
+          <p><strong>Employer emphasis on real, demonstrable skills has grown 6.6× since 2015.</strong> In 2015, skills were mentioned in 1.44% of job postings. By 2024, that number reached 6.63%. The signal is clear: credentials without demonstrated capability are increasingly insufficient.</p>
+          <p>Students who graduate without having used real tools, worked on live projects, or received professional-grade feedback are increasingly invisible to modern hiring systems.</p>
+        </div>
+        <a href="model.html" class="btn btn-gold" style="margin-top:2rem;">See How PSI Responds →</a>
+      </div>
+      <div class="fade-up d1">
+        <div class="ai-data-box">
+          <p class="eyebrow eyebrow-white" style="margin-bottom:1.5rem;">Employer Skills Emphasis Over Time</p>
+          <p style="font-size:0.75rem;color:rgba(255,255,255,0.35);margin-bottom:1.5rem;">(% of job postings requiring demonstrated skills — LinkedIn Workforce Report)</p>
+          <div class="ai-data-row">
+            <span class="ai-data-year">2015</span>
+            <div class="ai-data-bar-wrap"><div class="ai-data-bar" data-w="22"></div></div>
+            <span class="ai-data-pct">1.44%</span>
+          </div>
+          <div class="ai-data-row">
+            <span class="ai-data-year">2017</span>
+            <div class="ai-data-bar-wrap"><div class="ai-data-bar" data-w="30"></div></div>
+            <span class="ai-data-pct">2.1%</span>
+          </div>
+          <div class="ai-data-row">
+            <span class="ai-data-year">2019</span>
+            <div class="ai-data-bar-wrap"><div class="ai-data-bar" data-w="44"></div></div>
+            <span class="ai-data-pct">3.2%</span>
+          </div>
+          <div class="ai-data-row">
+            <span class="ai-data-year">2021</span>
+            <div class="ai-data-bar-wrap"><div class="ai-data-bar" data-w="60"></div></div>
+            <span class="ai-data-pct">4.5%</span>
+          </div>
+          <div class="ai-data-row">
+            <span class="ai-data-year">2023</span>
+            <div class="ai-data-bar-wrap"><div class="ai-data-bar" data-w="78"></div></div>
+            <span class="ai-data-pct">5.8%</span>
+          </div>
+          <div class="ai-data-row">
+            <span class="ai-data-year">2024</span>
+            <div class="ai-data-bar-wrap"><div class="ai-data-bar" data-w="100"></div></div>
+            <span class="ai-data-pct">6.63%</span>
+          </div>
+          <p style="font-size:0.65rem;color:rgba(255,255,255,0.2);margin-top:1.5rem;">Source: LinkedIn Workforce Intelligence Report</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY CURRENT SOLUTIONS FAIL -->
+<section class="section section-dark">
+  <div class="wrap">
+    <div style="max-width:680px;margin-bottom:3.5rem;" class="fade-up">
+      <span class="gold-rule"></span>
+      <span class="eyebrow eyebrow-white">Why Everything Else Falls Short</span>
+      <h2 class="h2 h2-white">Current Solutions Don't Fix the Real Problem</h2>
+    </div>
+    <div class="fail-grid" style="background:rgba(255,255,255,0.04);">
+      <div class="fail-card" style="background:rgba(10,22,40,0.9);" class="fade-up">
+        <div class="fail-x">❌ Doesn't work</div>
+        <div class="fail-icon">📋</div>
+        <div class="fail-title" style="color:var(--white);">Traditional Internships</div>
+        <p class="fail-body">Often short-term, unpaid, observational, and disconnected from real accountability. Students watch, not do. No portfolio evidence. No verified output. The fundamental skills gap remains unresolved.</p>
+      </div>
+      <div class="fail-card" style="background:rgba(10,22,40,0.9);" class="fade-up d1">
+        <div class="fail-x">❌ Insufficient</div>
+        <div class="fail-icon">🎓</div>
+        <div class="fail-title" style="color:var(--white);">Degrees Alone</div>
+        <p class="fail-body">Credentials signal effort and completion — not execution. Employers increasingly need proof of capability, not evidence of attendance. A diploma is necessary but no longer sufficient.</p>
+      </div>
+      <div class="fail-card" style="background:rgba(10,22,40,0.9);" class="fade-up d2">
+        <div class="fail-x">❌ Too Late</div>
+        <div class="fail-icon">⏰</div>
+        <div class="fail-title" style="color:var(--white);">Re-Skilling Programs</div>
+        <p class="fail-body">Training after unemployment is reactive, expensive, and stigmatizing. Employers have already assumed someone is unqualified. The damage is done before re-skilling begins. The system needs prevention, not remediation.</p>
+      </div>
+      <div class="fail-card" style="background:rgba(10,22,40,0.9);" class="fade-up d3">
+        <div class="fail-x">❌ Too Narrow</div>
+        <div class="fail-icon">💻</div>
+        <div class="fail-title" style="color:var(--white);">Bootcamps</div>
+        <p class="fail-body">Skills-specific bootcamps show promise — graduates see 48.5% lower unemployment — but they're disconnected from academic institutions, narrow in scope, and inaccessible to most students without disrupting their degree path.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- THE EQUITY DIMENSION -->
+<section class="section">
+  <div class="wrap">
+    <div class="split fade-up">
+      <div>
+        <span class="gold-rule"></span>
+        <span class="eyebrow">The Equity Dimension</span>
+        <h2 class="h2">The Gap Hits Hardest Where the System Already Failed</h2>
+        <div class="body-text" style="margin-top:1.2rem;">
+          <p>The structural employment gap does not fall equally. Students from underrepresented backgrounds — first-generation students, students from lower-income families, Black and Latino graduates — face disproportionate unemployment and underemployment outcomes.</p>
+          <p>Black recent graduates face a 52% unemployment rate. They are more likely to graduate without professional networks, without paid internship access, and without family connections that facilitate "hidden job market" placements.</p>
+          <p><strong>PSI is specifically designed to address this inequity.</strong> By embedding real, paid work into the university experience — and reaching students in their freshman and sophomore years — PSI creates early economic exposure and network access that was previously available only to students from privileged backgrounds.</p>
+          <p>The social justice framing is not peripheral to PSI's mission — it is central to it. PSI examines the structural conditions that marginalize people by race, class, and social identity in employment outcomes, and builds a system designed to interrupt those patterns at scale.</p>
+        </div>
+      </div>
+      <div>
+        <div style="background:var(--off-white);padding:3rem;">
+          <p class="eyebrow" style="margin-bottom:1.5rem;">Employment Gap by Group</p>
+          <div class="bar-visual">
+            <div class="bar-row">
+              <div class="bar-label">PSI-track graduates (target)</div>
+              <div class="bar-track"><div class="bar-fill bar-fill-teal" data-w="90"></div></div>
+              <div class="bar-val" style="color:#4BB8A8;">90%</div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-label">Skills-path graduates</div>
+              <div class="bar-track"><div class="bar-fill bar-fill-teal" data-w="51.5"></div></div>
+              <div class="bar-val" style="color:#4BB8A8;">51.5%</div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-label">Average 4-year grad (1 yr)</div>
+              <div class="bar-track"><div class="bar-fill bar-fill-navy" data-w="54"></div></div>
+              <div class="bar-val">54%</div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-label">Black recent grads</div>
+              <div class="bar-track"><div class="bar-fill bar-fill-red" data-w="48"></div></div>
+              <div class="bar-val" style="color:#C0504D;">48%</div>
+            </div>
+            <div class="bar-row" style="border:none;">
+              <div class="bar-label">First-generation grads</div>
+              <div class="bar-track"><div class="bar-fill bar-fill-red" data-w="40"></div></div>
+              <div class="bar-val" style="color:#C0504D;">40%</div>
+            </div>
+          </div>
+          <p style="font-size:0.65rem;color:var(--gray-400);margin-top:1rem;">Employment rate within 12 months of graduation. Estimated from available labor data.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRANSITION CTA -->
+<section class="section section-dark" style="text-align:center;">
+  <div class="wrap-sm fade-up">
+    <span class="gold-rule" style="margin:0 auto 1.5rem;"></span>
+    <h2 class="h2 h2-white" style="margin-bottom:1rem;">PSI was built to solve this — from the inside.</h2>
+    <p class="lead lead-white" style="margin-bottom:2.5rem;max-width:540px;margin-left:auto;margin-right:auto;">The model doesn't replace education. It completes it — by inserting a production layer that generates real professional experience before graduation.</p>
+    <a href="model.html" class="btn btn-gold">See How PSI Works →</a>
+  </div>
+</section>
+
+<footer id="footer"><div class="wrap">
+  <div class="footer-grid">
+    <div><div class="footer-brand-wrap"><div class="footer-mark">PSI</div><div class="footer-brand-text">The Pre-Skilling Institute<small>Colorado State University</small></div></div><p class="footer-desc">Transforming education into production before graduation.</p></div>
+    <div class="footer-col"><h4>Explore</h4><ul><li><a href="problem.html">The Problem</a></li><li><a href="model.html">How It Works</a></li><li><a href="curriculum.html">Curriculum</a></li><li><a href="research.html">Research</a></li></ul></div>
+    <div class="footer-col"><h4>Organization</h4><ul><li><a href="partners.html">Partners</a></li><li><a href="about.html">About</a></li><li><a href="about.html#contact">Contact</a></li></ul></div>
+    <div class="footer-col"><h4>Recognition</h4><ul><li><a href="research.html">MURALS 2026</a></li><li><a href="research.html">Score: 16/16</a></li><li><a href="partners.html#grants">Grants</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><p>© 2026 The Pre-Skilling Institute · Abraham Mapatano &amp; Ethan Wilkerson</p><p>CSU City College of Business</p></div>
+</div></footer>
+
+<script src="shared.js"></script>
+<script>
+// Animate AI bars on scroll
+const aiBarObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.querySelectorAll('.ai-data-bar').forEach(b => {
+        b.style.width = b.dataset.w + '%';
+      });
+    }
+  });
+}, { threshold: 0.3 });
+document.querySelectorAll('.ai-data-box').forEach(el => aiBarObs.observe(el));
+</script>
+</body>
+</html>

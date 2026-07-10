@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Curriculum | Pre-Skilling Institute</title>
+<meta name="description" content="PSI's 12-month, four-track curriculum: Growth & Marketing, Automation & Systems, Analytics & Decision Support, and Operations & Project Management." />
+<link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="shared.css" />
+<style>
+/* Track cards */
+.tracks-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--gray-200); }
+.track-card { background: var(--white); padding: 3.5rem 3rem; border-top: 4px solid transparent; transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s; }
+.track-card:hover { border-top-color: var(--gold); transform: translateY(-3px); box-shadow: 0 20px 60px rgba(10,22,40,0.08); }
+.track-icon { font-size: 2.5rem; margin-bottom: 1.2rem; }
+.track-num { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.5rem; }
+.track-title { font-family: var(--serif); font-size: 1.5rem; font-weight: 600; color: var(--navy); margin-bottom: 0.5rem; }
+.track-sub { font-size: 0.82rem; color: var(--gray-400); font-style: italic; margin-bottom: 1.5rem; }
+.track-desc { font-size: 0.88rem; color: var(--gray-600); line-height: 1.8; margin-bottom: 1.5rem; }
+.track-tools { margin-top: 1.5rem; }
+.track-tools-label { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gray-400); margin-bottom: 0.7rem; }
+.tool-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.chip { background: var(--off-white); border: 1px solid var(--gray-100); font-size: 0.7rem; font-weight: 500; color: var(--navy); padding: 0.25rem 0.65rem; }
+.track-skills li { font-size: 0.82rem; color: var(--gray-600); padding: 0.4rem 0; display: flex; gap: 0.7rem; }
+.track-skills li::before { content: '→'; color: var(--gold); font-weight: 700; flex-shrink: 0; }
+
+/* Timeline / phases */
+.timeline { position: relative; padding-left: 2rem; }
+.timeline::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: linear-gradient(to bottom, var(--gold), var(--gray-200)); }
+.tl-item { position: relative; padding-bottom: 3rem; padding-left: 2rem; }
+.tl-item:last-child { padding-bottom: 0; }
+.tl-dot { position: absolute; left: -2rem; top: 4px; width: 12px; height: 12px; background: var(--gold); transform: translateX(-5px); }
+.tl-phase { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.4rem; }
+.tl-title { font-family: var(--serif); font-size: 1.2rem; font-weight: 600; color: var(--navy); margin-bottom: 0.5rem; }
+.tl-body { font-size: 0.85rem; color: var(--gray-600); line-height: 1.75; }
+
+/* Curriculum principles */
+.principles-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 1px; background: var(--navy); }
+.principle { padding: 3rem 2rem; background: var(--navy); text-align: center; border-right: 1px solid rgba(255,255,255,0.08); }
+.principle:last-child { border-right: none; }
+.p-icon { font-size: 2rem; margin-bottom: 1rem; }
+.p-title { font-family: var(--serif); font-size: 1.1rem; font-weight: 600; color: var(--white); margin-bottom: 0.7rem; }
+.p-body { font-size: 0.8rem; color: rgba(255,255,255,0.45); line-height: 1.7; }
+
+/* Tech partners */
+.tech-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1px; background: var(--gray-200); }
+.tech-card { background: var(--off-white); padding: 2.5rem 2rem; }
+.tech-partner { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.6rem; }
+.tech-card h3 { font-family: var(--serif); font-size: 1.1rem; font-weight: 600; color: var(--navy); margin-bottom: 0.8rem; }
+.cert-list li { font-size: 0.8rem; color: var(--gray-600); padding: 0.35rem 0; display: flex; gap: 0.7rem; }
+.cert-list li::before { content: '✓'; color: var(--gold); font-weight: 700; flex-shrink: 0; }
+
+/* Launch timeline */
+.launch-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.06); }
+.launch-step { padding: 3rem 2.5rem; background: rgba(10,22,40,0.9); }
+.launch-step::after { display: block; }
+.ls-date { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.8rem; }
+.ls-title { font-family: var(--serif); font-size: 1.15rem; font-weight: 600; color: var(--white); margin-bottom: 0.7rem; }
+.ls-body { font-size: 0.8rem; color: rgba(255,255,255,0.4); line-height: 1.7; }
+
+@media (max-width: 900px) {
+  .tracks-grid { grid-template-columns: 1fr; }
+  .principles-grid { grid-template-columns: 1fr 1fr; }
+  .tech-grid { grid-template-columns: 1fr 1fr; }
+  .launch-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .principles-grid { grid-template-columns: 1fr; }
+  .tech-grid { grid-template-columns: 1fr; }
+  .principle { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.08); }
+}
+</style>
+</head>
+<body>
+
+<nav id="nav"><div class="nav-wrap">
+  <a href="index.html" class="nav-brand"><div class="brand-mark">PSI</div><div class="brand-text">The Pre-Skilling Institute<small>Colorado State University</small></div></a>
+  <nav class="nav-links">
+    <a href="index.html">Home</a><a href="problem.html">The Problem</a><a href="model.html">How It Works</a>
+    <a href="curriculum.html">Curriculum</a><a href="research.html">Research</a><a href="partners.html">Partners</a>
+    <a href="about.html">About</a><a href="about.html#contact" class="nav-cta-link">Get Involved</a>
+  </nav>
+  <button class="hamburger" id="hamburger" onclick="toggleMob()"><span></span><span></span><span></span></button>
+</div></nav>
+<div class="mob-menu" id="mob-menu">
+  <a href="index.html">Home</a><a href="problem.html">The Problem</a><a href="model.html">How It Works</a>
+  <a href="curriculum.html">Curriculum</a><a href="research.html">Research</a><a href="partners.html">Partners</a>
+  <a href="about.html">About</a><a href="about.html#contact">Get Involved</a>
+</div>
+
+<section class="page-hero">
+  <div class="page-hero-grid"></div><div class="page-hero-glow"></div>
+  <div class="wrap">
+    <div class="page-hero-content">
+      <span class="eyebrow eyebrow-white fade-up">The Curriculum</span>
+      <h1 class="h1 fade-up d1">12 Months.<br>4 Tracks.<br>Real Output.</h1>
+      <p class="lead lead-white fade-up d2" style="margin-top:1rem;">PSI's curriculum is modular, stackable, output-driven, and tool-fluent. Advancement is based on what you produce — not how long you sat in a classroom.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CURRICULUM PRINCIPLES -->
+<section class="section section-dark" style="padding-top:0;">
+  <div class="wrap" style="margin-top:-1px;">
+    <div class="principles-grid">
+      <div class="principle fade-up">
+        <div class="p-icon">🧱</div>
+        <div class="p-title">Modular &amp; Stackable</div>
+        <p class="p-body">Short competency-based modules that build cumulatively. Students unlock advanced modules by demonstrating mastery in prior ones — skills compound across tracks.</p>
+      </div>
+      <div class="principle fade-up d1">
+        <div class="p-icon">🎯</div>
+        <div class="p-title">Output-Driven</div>
+        <p class="p-body">Learning happens through production, not simulation. Progression is tied to tangible deliverables under real-world standards — campaigns launched, automations built, analyses delivered.</p>
+      </div>
+      <div class="principle fade-up d2">
+        <div class="p-icon">🔧</div>
+        <div class="p-title">Tool-Fluent</div>
+        <p class="p-body">Mastery of industry-standard tools is embedded in every track. Every student gains hands-on experience with contemporary platforms used in modern workplaces — not certificates without practice.</p>
+      </div>
+      <div class="principle fade-up d3">
+        <div class="p-icon">🔗</div>
+        <div class="p-title">Academic-Integrated</div>
+        <p class="p-body">Designed in partnership with universities to fit within the academic year. Work schedules coexist with coursework — lighter during exams, intensive during breaks. Academic credit eligible.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 TRACKS -->
+<section class="section">
+  <div class="wrap">
+    <div style="max-width:700px;margin-bottom:3rem;" class="fade-up">
+      <span class="gold-rule"></span>
+      <span class="eyebrow">Four Tracks</span>
+      <h2 class="h2">Choose Your Production Path</h2>
+      <p class="lead" style="margin-top:0.8rem;">Each track corresponds to a high-demand functional area in modern organizations. Students specialize in one track while gaining cross-track fluency — creating hybrid operators with interdisciplinary capabilities.</p>
+    </div>
+    <div class="tracks-grid">
+      <div class="track-card fade-up">
+        <div class="track-icon">📈</div>
+        <div class="track-num">Track 01</div>
+        <div class="track-title">Growth &amp; Marketing</div>
+        <div class="track-sub">Build demand, convert prospects, grow revenue</div>
+        <p class="track-desc">Students in this track master the full growth stack — from brand strategy and content creation to paid acquisition, SEO, and conversion optimization. They learn to generate measurable business outcomes, not just create content.</p>
+        <ul class="track-skills">
+          <li>Campaign planning, execution, and optimization</li>
+          <li>Paid ads: Meta, Google, LinkedIn — strategy to reporting</li>
+          <li>SEO/SEM — technical and content-driven approaches</li>
+          <li>CRM management and lead nurturing workflows</li>
+          <li>Content strategy and copywriting to conversion standards</li>
+          <li>Analytics: GA4, attribution modeling, funnel analysis</li>
+        </ul>
+        <div class="track-tools">
+          <div class="track-tools-label">Tools Mastered</div>
+          <div class="tool-chips">
+            <span class="chip">HubSpot</span><span class="chip">Apollo.io</span><span class="chip">Meta Ads</span>
+            <span class="chip">Google Ads</span><span class="chip">GA4</span><span class="chip">Canva</span>
+            <span class="chip">GoHighLevel</span><span class="chip">Notion</span>
+          </div>
+        </div>
+      </div>
+      <div class="track-card fade-up d1">
+        <div class="track-icon">⚙️</div>
+        <div class="track-num">Track 02</div>
+        <div class="track-title">Automation &amp; Systems</div>
+        <div class="track-sub">Build the infrastructure that scales organizations</div>
+        <p class="track-desc">The automation track trains students to design, build, and deploy systems that eliminate manual work and scale business operations. This is the highest-leverage track for the AI era — students who can automate workflows are increasingly irreplaceable.</p>
+        <ul class="track-skills">
+          <li>Workflow automation design and deployment</li>
+          <li>CRM architecture and integration</li>
+          <li>AI tool integration: prompt engineering, API workflows</li>
+          <li>No-code/low-code system building</li>
+          <li>Process documentation and SOP development</li>
+          <li>System testing, QA, and performance monitoring</li>
+        </ul>
+        <div class="track-tools">
+          <div class="track-tools-label">Tools Mastered</div>
+          <div class="tool-chips">
+            <span class="chip">Make.com</span><span class="chip">Zapier</span><span class="chip">GoHighLevel</span>
+            <span class="chip">OpenAI API</span><span class="chip">Airtable</span><span class="chip">Notion</span>
+            <span class="chip">Power Automate</span><span class="chip">HubSpot</span>
+          </div>
+        </div>
+      </div>
+      <div class="track-card fade-up d2">
+        <div class="track-icon">📊</div>
+        <div class="track-num">Track 03</div>
+        <div class="track-title">Analytics &amp; Decision Support</div>
+        <div class="track-sub">Turn data into decisions that move organizations</div>
+        <p class="track-desc">Analytics track students learn to collect, clean, analyze, and visualize data in ways that directly support business decisions. They graduate able to build dashboards, run analyses, and communicate insights to non-technical stakeholders — a rare and highly valued skill set.</p>
+        <ul class="track-skills">
+          <li>Data collection, cleaning, and transformation pipelines</li>
+          <li>Statistical analysis and applied econometrics</li>
+          <li>Dashboard design and interactive visualization</li>
+          <li>Business intelligence reporting for executive audiences</li>
+          <li>Predictive modeling fundamentals and market research</li>
+          <li>Python/R for data analysis — applied, not theoretical</li>
+        </ul>
+        <div class="track-tools">
+          <div class="track-tools-label">Tools Mastered</div>
+          <div class="tool-chips">
+            <span class="chip">Python</span><span class="chip">Power BI</span><span class="chip">Tableau</span>
+            <span class="chip">Google Sheets</span><span class="chip">Excel</span><span class="chip">SQL</span>
+            <span class="chip">GA4</span><span class="chip">Looker</span>
+          </div>
+        </div>
+      </div>
+      <div class="track-card fade-up d3">
+        <div class="track-icon">🗂️</div>
+        <div class="track-num">Track 04</div>
+        <div class="track-title">Operations &amp; Project Management</div>
+        <div class="track-sub">Build the systems that keep organizations running</div>
+        <p class="track-desc">Operations track students learn to design and manage the workflows, teams, and processes that allow organizations to execute at scale. They graduate able to own complex projects from initiation to delivery — a foundational skill in any industry.</p>
+        <ul class="track-skills">
+          <li>Project scoping, planning, and stakeholder management</li>
+          <li>Cross-functional team coordination and accountability systems</li>
+          <li>Process improvement and operational efficiency analysis</li>
+          <li>Vendor and partner relationship management</li>
+          <li>Risk identification and mitigation planning</li>
+          <li>Agile and traditional PM methodologies — applied in live projects</li>
+        </ul>
+        <div class="track-tools">
+          <div class="track-tools-label">Tools Mastered</div>
+          <div class="tool-chips">
+            <span class="chip">Notion</span><span class="chip">Asana</span><span class="chip">Monday.com</span>
+            <span class="chip">ClickUp</span><span class="chip">Slack</span><span class="chip">Loom</span>
+            <span class="chip">Google Workspace</span><span class="chip">Miro</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 12-MONTH TIMELINE -->
+<section class="section section-off">
+  <div class="wrap">
+    <div class="split fade-up">
+      <div>
+        <span class="gold-rule"></span>
+        <span class="eyebrow">Program Structure</span>
+        <h2 class="h2">The 12-Month Journey</h2>
+        <p class="lead" style="margin-top:0.8rem;margin-bottom:2.5rem;">PSI runs parallel to coursework, coordinated with the academic calendar to coexist with degree requirements. Lighter load during exam weeks; intensive production sprints during breaks.</p>
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-phase">Months 1–2</div>
+            <div class="tl-title">Orientation &amp; Track Placement</div>
+            <p class="tl-body">Skills assessment, track selection, tool onboarding. Students establish their professional baseline and begin building their PSI portfolio. First exposure to real project environments and professional standards.</p>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-phase">Months 3–5</div>
+            <div class="tl-title">Supervised Production</div>
+            <p class="tl-body">Students begin working on real projects under close supervision. Weekly feedback, quality review, and revision cycles. Competency modules unlocked based on output quality — not time elapsed.</p>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-phase">Months 6–9</div>
+            <div class="tl-title">Independent Production</div>
+            <p class="tl-body">Students take on primary ownership of client deliverables. Increasing project complexity and stakeholder exposure. Cross-track collaboration projects begin. Portfolio grows with verified employer-attested work.</p>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-phase">Months 10–12</div>
+            <div class="tl-title">Advanced Production &amp; Transition</div>
+            <p class="tl-body">Students operate at full professional standard. Senior project leadership, mentoring of incoming PSI cohort, employer presentations, and portfolio finalization. Transition to post-graduation placement pipeline.</p>
+          </div>
+        </div>
+      </div>
+      <div class="fade-up d1">
+        <div style="background:var(--navy);padding:3rem;">
+          <p class="eyebrow eyebrow-white" style="margin-bottom:1.5rem;">Program at a Glance</p>
+          <div style="display:flex;flex-direction:column;gap:0;border:1px solid rgba(255,255,255,0.06);">
+            <div style="padding:1.2rem 1.5rem;border-bottom:1px solid rgba(255,255,255,0.06);display:flex;justify-content:space-between;">
+              <span style="font-size:0.8rem;color:rgba(255,255,255,0.5);">Duration</span>
+              <span style="font-size:0.85rem;font-weight:600;color:var(--white);">12 months</span>
+            </div>
+            <div style="padding:1.2rem 1.5rem;border-bottom:1px solid rgba(255,255,255,0.06);display:flex;justify-content:space-between;">
+              <span style="font-size:0.8rem;color:rgba(255,255,255,0.5);">Tracks available</span>
+              <span style="font-size:0.85rem;font-weight:600;color:var(--white);">4</span>
+            </div>
+            <div style="padding:1.2rem 1.5rem;border-bottom:1px solid rgba(255,255,255,0.06);display:flex;justify-content:space-between;">
+              <span style="font-size:0.8rem;color:rgba(255,255,255,0.5);">Target cohort size</span>
+              <span style="font-size:0.85rem;font-weight:600;color:var(--white);">12–20 students</span>
+            </div>
+            <div style="padding:1.2rem 1.5rem;border-bottom:1px solid rgba(255,255,255,0.06);display:flex;justify-content:space-between;">
+              <span style="font-size:0.8rem;color:rgba(255,255,255,0.5);">Academic credit</span>
+              <span style="font-size:0.85rem;font-weight:600;color:var(--white);">Eligible (coordinated)</span>
+            </div>
+            <div style="padding:1.2rem 1.5rem;border-bottom:1px solid rgba(255,255,255,0.06);display:flex;justify-content:space-between;">
+              <span style="font-size:0.8rem;color:rgba(255,255,255,0.5);">Compensation</span>
+              <span style="font-size:0.85rem;font-weight:600;color:var(--white);">Paid ($250–$750 / project)</span>
+            </div>
+            <div style="padding:1.2rem 1.5rem;border-bottom:1px solid rgba(255,255,255,0.06);display:flex;justify-content:space-between;">
+              <span style="font-size:0.8rem;color:rgba(255,255,255,0.5);">Certs earned</span>
+              <span style="font-size:0.85rem;font-weight:600;color:var(--white);">4–8 industry certs</span>
+            </div>
+            <div style="padding:1.2rem 1.5rem;border-bottom:1px solid rgba(255,255,255,0.06);display:flex;justify-content:space-between;">
+              <span style="font-size:0.8rem;color:rgba(255,255,255,0.5);">Pilot launch</span>
+              <span style="font-size:0.85rem;font-weight:600;color:var(--gold-light);">Spring 2027</span>
+            </div>
+            <div style="padding:1.2rem 1.5rem;display:flex;justify-content:space-between;">
+              <span style="font-size:0.8rem;color:rgba(255,255,255,0.5);">Target placement</span>
+              <span style="font-size:0.85rem;font-weight:600;color:var(--gold-light);">90% within 90 days</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TECH PARTNERSHIPS -->
+<section class="section">
+  <div class="wrap">
+    <div style="max-width:700px;margin-bottom:3rem;" class="fade-up">
+      <span class="gold-rule"></span>
+      <span class="eyebrow">Technology Partners</span>
+      <h2 class="h2">PSI as a National Certification Hub</h2>
+      <p class="lead" style="margin-top:0.8rem;">PSI integrates directly with the world's leading technology platforms — not as a customer, but as a workforce solution. Students earn 4–8 industry-recognized certifications before age 22.</p>
+    </div>
+    <div class="tech-grid fade-up d1">
+      <div class="tech-card">
+        <div class="tech-partner">OpenAI</div>
+        <h3>AI Fluency &amp; Integration</h3>
+        <ul class="cert-list">
+          <li>Prompt engineering curriculum</li>
+          <li>AI safety &amp; literacy modules</li>
+          <li>API fundamentals and workflow integration</li>
+          <li>Custom GPT workflows for business use</li>
+          <li>"AI Literacy for the American Workforce" certification</li>
+        </ul>
+      </div>
+      <div class="tech-card">
+        <div class="tech-partner">Google</div>
+        <h3>Data, Analytics &amp; Ads</h3>
+        <ul class="cert-list">
+          <li>Google Career Certificates (free for nonprofits)</li>
+          <li>Data Analytics certification</li>
+          <li>Google Workspace engineering</li>
+          <li>Google Ads certification</li>
+          <li>Project management pathways</li>
+        </ul>
+      </div>
+      <div class="tech-card">
+        <div class="tech-partner">Microsoft</div>
+        <h3>Cloud &amp; Business Intelligence</h3>
+        <ul class="cert-list">
+          <li>Azure cloud certifications (AI-900, DP-900)</li>
+          <li>Power BI for data visualization</li>
+          <li>Power Automate for workflow automation</li>
+          <li>MS Learn structured pathways</li>
+          <li>Microsoft 365 productivity stack</li>
+        </ul>
+      </div>
+      <div class="tech-card">
+        <div class="tech-partner">Amazon Web Services</div>
+        <h3>Cloud Infrastructure</h3>
+        <ul class="cert-list">
+          <li>AWS Cloud Practitioner certification</li>
+          <li>Free cloud credits for nonprofit programs</li>
+          <li>Workforce development grant access</li>
+          <li>Career Choice pipeline alignment</li>
+        </ul>
+      </div>
+      <div class="tech-card">
+        <div class="tech-partner">Salesforce</div>
+        <h3>CRM &amp; Business Automation</h3>
+        <ul class="cert-list">
+          <li>Trailhead certification pathways</li>
+          <li>CRM workforce pipeline development</li>
+          <li>Nonprofit Cloud licenses</li>
+          <li>Admin and Developer certification tracks</li>
+        </ul>
+      </div>
+      <div class="tech-card">
+        <div class="tech-partner">HubSpot &amp; Apollo.io</div>
+        <h3>Growth &amp; Outbound Systems</h3>
+        <ul class="cert-list">
+          <li>HubSpot Academy certifications (free)</li>
+          <li>Inbound marketing and CRM mastery</li>
+          <li>Apollo.io sequencing and prospecting</li>
+          <li>Sales &amp; marketing operations stack</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LAUNCH TIMELINE -->
+<section class="section section-dark">
+  <div class="wrap">
+    <div style="max-width:700px;margin:0 auto 3rem;text-align:center;" class="fade-up">
+      <span class="gold-rule" style="margin:0 auto 1.2rem;"></span>
+      <span class="eyebrow eyebrow-white">Launch Plan</span>
+      <h2 class="h2 h2-white">The Road to Spring 2027</h2>
+    </div>
+    <div class="launch-grid fade-up d1">
+      <div class="launch-step">
+        <div class="ls-date">Now – Fall 2026</div>
+        <div class="ls-title">Foundation Building</div>
+        <p class="ls-body">Secure CSU faculty advisory board, formalize university partnership, win competition funding, finalize employer partner roster, and complete curriculum v1.0 documentation.</p>
+      </div>
+      <div class="launch-step">
+        <div class="ls-date">Fall 2026</div>
+        <div class="ls-title">Cohort Recruitment</div>
+        <p class="ls-body">Open applications for the inaugural PSI cohort. Target 12–20 freshmen and sophomores from CSU's College of Business. Conduct track placement assessments and onboarding.</p>
+      </div>
+      <div class="launch-step">
+        <div class="ls-date">Spring 2027</div>
+        <div class="ls-title">Pilot Launch</div>
+        <p class="ls-body">First cohort begins production. Real projects with vetted employer partners. Weekly progress tracking. Monthly employer feedback. 12-month outcome tracking initiated.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-off" style="text-align:center;">
+  <div class="wrap-sm fade-up">
+    <span class="gold-rule" style="margin:0 auto 1.5rem;"></span>
+    <h2 class="h2" style="margin-bottom:1rem;">The Research Behind the Curriculum</h2>
+    <p class="lead" style="margin-bottom:2.5rem;max-width:520px;margin-left:auto;margin-right:auto;">PSI's curriculum is grounded in rigorous academic research presented at CSU's MURALS Symposium — and awarded a perfect score of 16/16.</p>
+    <a href="research.html" class="btn btn-gold">View the Research →</a>
+  </div>
+</section>
+
+<footer id="footer"><div class="wrap">
+  <div class="footer-grid">
+    <div><div class="footer-brand-wrap"><div class="footer-mark">PSI</div><div class="footer-brand-text">The Pre-Skilling Institute<small>Colorado State University</small></div></div><p class="footer-desc">Transforming education into production before graduation.</p></div>
+    <div class="footer-col"><h4>Explore</h4><ul><li><a href="problem.html">The Problem</a></li><li><a href="model.html">How It Works</a></li><li><a href="curriculum.html">Curriculum</a></li><li><a href="research.html">Research</a></li></ul></div>
+    <div class="footer-col"><h4>Organization</h4><ul><li><a href="partners.html">Partners</a></li><li><a href="about.html">About</a></li><li><a href="about.html#contact">Contact</a></li></ul></div>
+    <div class="footer-col"><h4>Recognition</h4><ul><li><a href="research.html">MURALS 2026</a></li><li><a href="research.html">Score: 16/16</a></li><li><a href="partners.html#grants">Grants</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><p>© 2026 The Pre-Skilling Institute · Abraham Mapatano &amp; Ethan Wilkerson</p><p>CSU City College of Business</p></div>
+</div></footer>
+<script src="shared.js"></script>
+</body>
+</html>

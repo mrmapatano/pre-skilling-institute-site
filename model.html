@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>How PSI Works | Pre-Skilling Institute</title>
+<meta name="description" content="The PSI three-layer production model: Student Awareness, Industry Partnership, and University Apprenticeship — embedded inside the university experience." />
+<link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="shared.css" />
+<style>
+/* Layer cards full */
+.layer-full { background: var(--white); padding: 4rem 3.5rem; position: relative; border-left: 3px solid transparent; transition: border-color 0.3s; }
+.layer-full:hover { border-left-color: var(--gold); }
+.layer-full + .layer-full { border-top: 1px solid var(--gray-100); }
+.layer-header { display: flex; gap: 2.5rem; align-items: flex-start; margin-bottom: 2rem; }
+.layer-big-num { font-family: var(--serif); font-size: 5rem; font-weight: 700; color: var(--gray-100); line-height: 1; flex-shrink: 0; width: 90px; }
+.layer-meta {}
+.layer-meta-badge { display: inline-block; background: var(--navy); color: var(--gold-light); font-size: 0.6rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; padding: 0.3rem 0.85rem; margin-bottom: 0.8rem; }
+.layer-meta h2 { font-family: var(--serif); font-size: clamp(1.5rem, 2.5vw, 2rem); font-weight: 600; color: var(--navy); margin-bottom: 0.5rem; }
+.layer-meta .layer-tagline { font-size: 0.9rem; color: var(--gray-400); font-style: italic; }
+.layer-body { margin-left: 115px; }
+.layer-body p { font-size: 0.92rem; color: var(--gray-600); line-height: 1.85; margin-bottom: 1rem; }
+.layer-body strong { color: var(--navy); font-weight: 600; }
+.layer-bullets { margin-top: 1.5rem; }
+.layer-bullets li { display: flex; gap: 0.8rem; margin-bottom: 0.7rem; font-size: 0.85rem; color: var(--gray-600); }
+.layer-bullets li::before { content: '→'; color: var(--gold); font-weight: 700; flex-shrink: 0; }
+
+/* Real work criteria */
+.criteria-grid { display: grid; grid-template-columns: repeat(5,1fr); gap: 1px; background: var(--gray-200); }
+.criteria-card { background: var(--white); padding: 2.5rem 1.5rem; text-align: center; }
+.crit-num { font-family: var(--serif); font-size: 2.5rem; font-weight: 700; color: var(--gold); line-height: 1; margin-bottom: 0.8rem; }
+.crit-title { font-size: 0.88rem; font-weight: 600; color: var(--navy); margin-bottom: 0.5rem; }
+.crit-body { font-size: 0.78rem; color: var(--gray-400); line-height: 1.6; }
+
+/* Gain cards */
+.gain-section { display: grid; grid-template-columns: repeat(3,1fr); gap: 1px; background: var(--gray-200); }
+.gain-card { background: var(--off-white); padding: 3rem 2.5rem; }
+.gain-audience { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.2rem; }
+.gain-card h3 { font-family: var(--serif); font-size: 1.25rem; font-weight: 600; color: var(--navy); margin-bottom: 1rem; }
+.gain-list li { font-size: 0.84rem; color: var(--gray-600); padding: 0.5rem 0; border-bottom: 1px solid var(--gray-200); display: flex; gap: 0.8rem; }
+.gain-list li::before { content: '✓'; color: var(--gold); font-weight: 700; flex-shrink: 0; }
+.gain-list li:last-child { border-bottom: none; }
+
+/* Metric box */
+.metric-box { background: var(--navy); padding: 3rem; text-align: center; }
+.metric-main { font-family: var(--serif); font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 700; color: var(--gold-light); line-height: 1; margin-bottom: 0.5rem; }
+.metric-label { font-size: 0.82rem; color: rgba(255,255,255,0.5); line-height: 1.5; }
+
+/* PSI vs traditional */
+.compare-table { width: 100%; border-collapse: collapse; }
+.compare-table th { text-align: left; padding: 1rem 1.5rem; background: var(--navy); color: var(--white); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.08em; }
+.compare-table th:first-child { background: var(--gray-50); color: var(--gray-600); }
+.compare-table td { padding: 1.1rem 1.5rem; font-size: 0.84rem; border-bottom: 1px solid var(--gray-100); vertical-align: top; }
+.compare-table td:first-child { font-weight: 600; color: var(--navy); background: var(--gray-50); width: 200px; }
+.compare-table td.psi-col { color: var(--navy); }
+.compare-table td.old-col { color: var(--gray-400); }
+.check { color: #4BB8A8; font-weight: 700; }
+.cross { color: #C0504D; }
+
+/* Growth model */
+.growth-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 1px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.06); }
+.growth-step { padding: 2.5rem 2rem; background: rgba(10,22,40,0.9); position: relative; }
+.growth-step::after { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 2px; background: linear-gradient(90deg, var(--gold), transparent); }
+.gs-num { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.2em; color: var(--gold); text-transform: uppercase; margin-bottom: 1rem; }
+.gs-title { font-family: var(--serif); font-size: 1.1rem; font-weight: 600; color: var(--white); margin-bottom: 0.7rem; }
+.gs-body { font-size: 0.78rem; color: rgba(255,255,255,0.4); line-height: 1.7; }
+
+@media (max-width: 1024px) {
+  .criteria-grid { grid-template-columns: 1fr 1fr; }
+  .gain-section { grid-template-columns: 1fr; }
+  .growth-grid { grid-template-columns: 1fr 1fr; }
+  .layer-body { margin-left: 0; }
+  .layer-header { flex-direction: column; gap: 1rem; }
+  .layer-big-num { font-size: 3rem; width: auto; }
+}
+@media (max-width: 700px) {
+  .criteria-grid { grid-template-columns: 1fr; }
+  .growth-grid { grid-template-columns: 1fr; }
+  .layer-full { padding: 2.5rem 1.5rem; }
+  .compare-table td:first-child { width: 120px; }
+}
+</style>
+</head>
+<body>
+
+<nav id="nav"><div class="nav-wrap">
+  <a href="index.html" class="nav-brand"><div class="brand-mark">PSI</div><div class="brand-text">The Pre-Skilling Institute<small>Colorado State University</small></div></a>
+  <nav class="nav-links">
+    <a href="index.html">Home</a><a href="problem.html">The Problem</a><a href="model.html">How It Works</a>
+    <a href="curriculum.html">Curriculum</a><a href="research.html">Research</a><a href="partners.html">Partners</a>
+    <a href="about.html">About</a><a href="about.html#contact" class="nav-cta-link">Get Involved</a>
+  </nav>
+  <button class="hamburger" id="hamburger" onclick="toggleMob()"><span></span><span></span><span></span></button>
+</div></nav>
+<div class="mob-menu" id="mob-menu">
+  <a href="index.html">Home</a><a href="problem.html">The Problem</a><a href="model.html">How It Works</a>
+  <a href="curriculum.html">Curriculum</a><a href="research.html">Research</a><a href="partners.html">Partners</a>
+  <a href="about.html">About</a><a href="about.html#contact">Get Involved</a>
+</div>
+
+<section class="page-hero">
+  <div class="page-hero-grid"></div><div class="page-hero-glow"></div>
+  <div class="wrap">
+    <div class="page-hero-content">
+      <span class="eyebrow eyebrow-white fade-up">The PSI Model</span>
+      <h1 class="h1 fade-up d1">Production Before<br>Graduation</h1>
+      <p class="lead lead-white fade-up d2" style="margin-top:1rem;">PSI embeds paid, structured real work directly into the university experience. Not a simulation. Not an observation. Real work, real accountability, real outcomes.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CORE CONCEPT -->
+<section class="section">
+  <div class="wrap">
+    <div class="split fade-up">
+      <div>
+        <span class="gold-rule"></span>
+        <span class="eyebrow">The Core Idea</span>
+        <h2 class="h2">Pre-Skilling: A New Category</h2>
+        <div class="body-text" style="margin-top:1.2rem;">
+          <p>The existing workforce development vocabulary has two modes: <strong>skilling</strong> (before work, in school) and <strong>re-skilling</strong> (after failure, to correct course). PSI introduces a third mode: <strong>pre-skilling</strong> — equipping students with real professional responsibility, modern tools, and performance standards while still enrolled, before real economic stakes exist.</p>
+          <p>Pre-skilling is not an internship. It is not a class project. It is not a simulation. PSI students work on live projects for real organizations, are held to professional output standards, receive real feedback, and build a verified portfolio of demonstrated capability.</p>
+          <p>PSI operates as an <strong>external, partner-based institution</strong> that collaborates with universities and employers without replacing or competing with existing academic structures. It completes education — it does not substitute for it.</p>
+        </div>
+      </div>
+      <div>
+        <div style="background:var(--off-white);padding:2.5rem;">
+          <p class="eyebrow" style="margin-bottom:1.5rem;">PSI vs. The Old Model</p>
+          <table class="compare-table">
+            <thead><tr><th></th><th>PSI</th><th>Traditional</th></tr></thead>
+            <tbody>
+              <tr><td>Work type</td><td class="psi-col"><span class="check">✓</span> Real projects, live clients</td><td class="old-col"><span class="cross">✗</span> Simulations, case studies</td></tr>
+              <tr><td>Accountability</td><td class="psi-col"><span class="check">✓</span> Outcome-based, professional</td><td class="old-col"><span class="cross">✗</span> Grade-based, attendance</td></tr>
+              <tr><td>Compensation</td><td class="psi-col"><span class="check">✓</span> Paid for deliverables</td><td class="old-col"><span class="cross">✗</span> Often unpaid or stipend</td></tr>
+              <tr><td>Portfolio evidence</td><td class="psi-col"><span class="check">✓</span> Verified, employer-attested</td><td class="old-col"><span class="cross">✗</span> Academic transcripts only</td></tr>
+              <tr><td>Tool fluency</td><td class="psi-col"><span class="check">✓</span> Live industry tools</td><td class="old-col"><span class="cross">✗</span> Classroom software demos</td></tr>
+              <tr><td>Network access</td><td class="psi-col"><span class="check">✓</span> Real professional relationships</td><td class="old-col"><span class="cross">✗</span> Faculty and peer network only</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- THREE LAYERS -->
+<section class="section-off section">
+  <div class="wrap">
+    <div style="max-width:700px;margin-bottom:3rem;" class="fade-up">
+      <span class="gold-rule"></span>
+      <span class="eyebrow">The Architecture</span>
+      <h2 class="h2">A Three-Layer Production System</h2>
+      <p class="lead" style="margin-top:0.8rem;">PSI aligns the incentives of students, employers, and universities simultaneously — creating a system where everyone wins when students produce real work.</p>
+    </div>
+    <div style="background:var(--gray-200);gap:1px;display:flex;flex-direction:column;" class="fade-up d1">
+      <div class="layer-full">
+        <div class="layer-header">
+          <div class="layer-big-num">01</div>
+          <div class="layer-meta">
+            <div class="layer-meta-badge">Foundation</div>
+            <h2>Student Awareness Layer</h2>
+            <p class="layer-tagline">Clarity before commitment. Direction before action.</p>
+          </div>
+        </div>
+        <div class="layer-body">
+          <p>The first layer is about building <strong>self-awareness and professional clarity</strong> — converting passive learners into active professionals with a direction. PSI targets freshmen and sophomores specifically because intervening early prevents the costly career misdirection that often sets in by junior year.</p>
+          <p>Students in Layer One are guided through a structured discovery process: What are your strengths? What tools can you use? What does industry actually need? What projects can you contribute to right now? This layer produces a personal skills inventory, a professional development roadmap, and initial exposure to real employer contexts.</p>
+          <ul class="layer-bullets">
+            <li>Personal skills inventory and gap analysis against live market demand</li>
+            <li>Exposure to real industry workflows and professional standards</li>
+            <li>Tool fluency baseline — students begin using industry software from day one</li>
+            <li>Targeted to freshmen and sophomores to maximize runway before graduation</li>
+            <li>Output: a personal professional roadmap tied to verified market demand</li>
+          </ul>
+        </div>
+      </div>
+      <div class="layer-full">
+        <div class="layer-header">
+          <div class="layer-big-num">02</div>
+          <div class="layer-meta">
+            <div class="layer-meta-badge">Production</div>
+            <h2>Industry Partnership Layer</h2>
+            <p class="layer-tagline">Real clients. Real deliverables. Real accountability.</p>
+          </div>
+        </div>
+        <div class="layer-body">
+          <p>The second layer is where production happens. Students are placed with vetted employers and tasked with <strong>real projects that have real stakes</strong>. This is not an observation role or a learning exercise — students operate as junior professionals with full responsibility for their assigned deliverables.</p>
+          <p>PSI operates an embedded agency model: the institute manages the client relationship, scopes the project, and holds students accountable to professional-grade output. Companies receive high-quality work at accessible rates. Students receive income, portfolio evidence, and professional feedback.</p>
+          <ul class="layer-bullets">
+            <li>Live projects for real employers across marketing, automation, analytics, and operations tracks</li>
+            <li>PSI manages client relationships and project scoping — students focus on execution</li>
+            <li>Students are compensated for their work — not volunteering, not interning</li>
+            <li>Real feedback loops: weekly reviews, quality standards, revision cycles</li>
+            <li>Output: a verified portfolio of professional deliverables with employer attestation</li>
+          </ul>
+        </div>
+      </div>
+      <div class="layer-full">
+        <div class="layer-header">
+          <div class="layer-big-num">03</div>
+          <div class="layer-meta">
+            <div class="layer-meta-badge">Credentialing</div>
+            <h2>University Apprenticeship Layer</h2>
+            <p class="layer-tagline">Verified outcomes. Academic credit. Institutional trust.</p>
+          </div>
+        </div>
+        <div class="layer-body">
+          <p>The third layer closes the loop between production and academia. <strong>Performance is tracked, verified, and credentialed through institutional partnership</strong> — giving PSI's work-based learning the academic legitimacy it deserves and the data universities need.</p>
+          <p>This layer creates a feedback loop between employment outcomes and curriculum: universities receive real-time signal on which competencies are in demand, enabling faster, evidence-based academic evolution. PSI becomes a sensor for the labor market, continuously informing what universities should teach.</p>
+          <ul class="layer-bullets">
+            <li>Academic credit alignment for PSI participation — coordinated with faculty and registrar</li>
+            <li>Performance metrics tracked and verified: time to independent execution, output quality scores, employer ratings</li>
+            <li>Institutional reporting: aggregate outcome data shared with university leadership and faculty</li>
+            <li>Creates feedback loop between market demand and curriculum design</li>
+            <li>Output: verified academic credentials + employer-attested professional performance records</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT COUNTS AS REAL WORK -->
+<section class="section">
+  <div class="wrap">
+    <div style="max-width:700px;margin-bottom:3rem;" class="fade-up">
+      <span class="gold-rule"></span>
+      <span class="eyebrow">Standards</span>
+      <h2 class="h2">What Counts as "Real Work"</h2>
+      <p class="lead" style="margin-top:0.8rem;">PSI uses a strict five-criterion test. Work that doesn't meet all five standards is not PSI-eligible.</p>
+    </div>
+    <div class="criteria-grid fade-up d1">
+      <div class="criteria-card">
+        <div class="crit-num">01</div>
+        <div class="crit-title">Real Organizations</div>
+        <p class="crit-body">Work must be performed for an actual organization — not a simulated client, case study, or classroom exercise.</p>
+      </div>
+      <div class="criteria-card">
+        <div class="crit-num">02</div>
+        <div class="crit-title">Real Responsibility</div>
+        <p class="crit-body">The student must own the outcome. No passive observation. No partial responsibility. Full accountability for the deliverable.</p>
+      </div>
+      <div class="criteria-card">
+        <div class="crit-num">03</div>
+        <div class="crit-title">Measurable Output</div>
+        <p class="crit-body">Work must produce something tangible and evaluable — a report, a campaign, a system, a data analysis, a built tool.</p>
+      </div>
+      <div class="criteria-card">
+        <div class="crit-num">04</div>
+        <div class="crit-title">Quality Review</div>
+        <p class="crit-body">Output must be reviewed against professional standards — by an employer, a PSI supervisor, or both. Grading on effort is not sufficient.</p>
+      </div>
+      <div class="criteria-card">
+        <div class="crit-num">05</div>
+        <div class="crit-title">Real Consequences</div>
+        <p class="crit-body">The work must matter. If the student fails, the client is affected. Real stakes create real learning and real capability.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW WE MEASURE IT -->
+<section class="section section-dark">
+  <div class="wrap">
+    <div style="max-width:700px;margin:0 auto 3.5rem;text-align:center;" class="fade-up">
+      <span class="gold-rule" style="margin:0 auto 1.2rem;"></span>
+      <span class="eyebrow eyebrow-white">The Metric</span>
+      <h2 class="h2 h2-white">Time to Independent Execution</h2>
+      <p class="lead lead-white" style="margin-top:0.8rem;">PSI's core measurement: how quickly can a student perform professional-grade work without supervision? This metric is more predictive of career success than any grade or credential.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.06);" class="fade-up d1">
+      <div class="metric-box">
+        <div class="metric-main">Week 1</div>
+        <p class="metric-label">Supervised execution with feedback — student learns the workflow</p>
+      </div>
+      <div class="metric-box">
+        <div class="metric-main">Week 4</div>
+        <p class="metric-label">Supported execution — student works with reduced guidance, owns output</p>
+      </div>
+      <div class="metric-box">
+        <div class="metric-main">Week 8+</div>
+        <p class="metric-label">Independent execution — student performs at professional standard without prompting</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT EACH STAKEHOLDER GAINS -->
+<section class="section">
+  <div class="wrap">
+    <div style="max-width:700px;margin-bottom:3rem;" class="fade-up">
+      <span class="gold-rule"></span>
+      <span class="eyebrow">Outcomes</span>
+      <h2 class="h2">What Every Stakeholder Gains</h2>
+    </div>
+    <div class="gain-section fade-up d1">
+      <div class="gain-card">
+        <div class="gain-audience">For Students</div>
+        <h3>Proof, Experience, Income, and Clarity</h3>
+        <ul class="gain-list">
+          <li>A portfolio of verified, employer-attested professional work</li>
+          <li>Income earned during the educational experience</li>
+          <li>Real professional network built before graduation</li>
+          <li>Early career clarity — avoiding costly misdirection</li>
+          <li>Confidence built through demonstrated execution</li>
+          <li>Industry-standard tool fluency across their chosen track</li>
+          <li>Competitive advantage: proof of capability, not just credentials</li>
+        </ul>
+      </div>
+      <div class="gain-card">
+        <div class="gain-audience">For Employers</div>
+        <h3>Reduced Risk. Lower Costs. Real Output.</h3>
+        <ul class="gain-list">
+          <li>Access to pre-vetted, work-ready talent before graduation</li>
+          <li>Evaluate candidates on real work — not resumes and interviews</li>
+          <li>Live project support at accessible rates from motivated students</li>
+          <li>Dramatically reduced onboarding time and training costs</li>
+          <li>First-look access to PSI's top performers for hiring</li>
+          <li>A pipeline of talent shaped to your industry's actual needs</li>
+          <li>Brand presence with the next generation of professionals</li>
+        </ul>
+      </div>
+      <div class="gain-card">
+        <div class="gain-audience">For Universities</div>
+        <h3>Better Outcomes. Stronger Alignment.</h3>
+        <ul class="gain-list">
+          <li>Improved graduate employment metrics and placement rates</li>
+          <li>Real-time labor market signal for curriculum development</li>
+          <li>Scalable experiential learning without new internal infrastructure</li>
+          <li>Alignment with CSU's Strategic Plan 2030 objectives</li>
+          <li>A flagship Signature Experience — "≥4 by graduation" target</li>
+          <li>Differentiation in a competitive higher education market</li>
+          <li>Strengthened industry relationships and alumni outcomes</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GROWTH MODEL -->
+<section class="section section-dark">
+  <div class="wrap">
+    <div style="max-width:700px;margin-bottom:3rem;text-align:center;" class="fade-up" style="margin:0 auto 3rem;">
+      <span class="gold-rule" style="margin:0 auto 1.2rem;"></span>
+      <span class="eyebrow eyebrow-white">Scaling Strategy</span>
+      <h2 class="h2 h2-white">Test. Prove. Expand.</h2>
+      <p class="lead lead-white" style="margin-top:0.8rem;">PSI's growth is driven by results, not ambition. We prove the model at CSU before scaling it nationally.</p>
+    </div>
+    <div class="growth-grid fade-up d1">
+      <div class="growth-step">
+        <div class="gs-num">Phase 01</div>
+        <div class="gs-title">Pilot at CSU</div>
+        <p class="gs-body">Launch with a focused cohort at Colorado State University's City College of Business. Spring 2027 target. Prove the model under controlled conditions.</p>
+      </div>
+      <div class="growth-step">
+        <div class="gs-num">Phase 02</div>
+        <div class="gs-title">Track Outcomes</div>
+        <p class="gs-body">Follow cohort graduates for 12–24 months. Measure placement rates, salary outcomes, time to promotion, and employer satisfaction.</p>
+      </div>
+      <div class="growth-step">
+        <div class="gs-num">Phase 03</div>
+        <div class="gs-title">Expand Regionally</div>
+        <p class="gs-body">Based on proven results, expand PSI to partner universities across Colorado and the Mountain West. Adapt the model to diverse academic environments.</p>
+      </div>
+      <div class="growth-step">
+        <div class="gs-num">Phase 04</div>
+        <div class="gs-title">Scale Nationally</div>
+        <p class="gs-body">Deploy PSI as a national workforce infrastructure layer — a standardized system embedded across public universities, making work-readiness a graduation standard.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NAV TO CURRICULUM -->
+<section class="section section-off" style="text-align:center;">
+  <div class="wrap-sm fade-up">
+    <span class="gold-rule" style="margin:0 auto 1.5rem;"></span>
+    <h2 class="h2" style="margin-bottom:1rem;">Ready to See What Students Actually Learn?</h2>
+    <p class="lead" style="margin-bottom:2.5rem;max-width:520px;margin-left:auto;margin-right:auto;">PSI's 12-month curriculum is built around four professional tracks — modular, output-driven, and tool-fluent from day one.</p>
+    <a href="curriculum.html" class="btn btn-gold">Explore the Curriculum →</a>
+  </div>
+</section>
+
+<footer id="footer"><div class="wrap">
+  <div class="footer-grid">
+    <div><div class="footer-brand-wrap"><div class="footer-mark">PSI</div><div class="footer-brand-text">The Pre-Skilling Institute<small>Colorado State University</small></div></div><p class="footer-desc">Transforming education into production before graduation.</p></div>
+    <div class="footer-col"><h4>Explore</h4><ul><li><a href="problem.html">The Problem</a></li><li><a href="model.html">How It Works</a></li><li><a href="curriculum.html">Curriculum</a></li><li><a href="research.html">Research</a></li></ul></div>
+    <div class="footer-col"><h4>Organization</h4><ul><li><a href="partners.html">Partners</a></li><li><a href="about.html">About</a></li><li><a href="about.html#contact">Contact</a></li></ul></div>
+    <div class="footer-col"><h4>Recognition</h4><ul><li><a href="research.html">MURALS 2026</a></li><li><a href="research.html">Score: 16/16</a></li><li><a href="partners.html#grants">Grants</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><p>© 2026 The Pre-Skilling Institute · Abraham Mapatano &amp; Ethan Wilkerson</p><p>CSU City College of Business</p></div>
+</div></footer>
+<script src="shared.js"></script>
+</body>
+</html>

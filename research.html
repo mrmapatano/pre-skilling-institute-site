@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Research & Recognition | Pre-Skilling Institute</title>
+<meta name="description" content="PSI's academic research — presented at MURALS 2026, awarded a perfect score of 16/16, and recognized with the Innovation & Entrepreneurship Rising Star Award." />
+<link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="shared.css" />
+<style>
+/* Research layout */
+.score-display { text-align: center; padding: 4rem 3rem; background: var(--navy); }
+.score-big { font-family: var(--serif); font-size: clamp(5rem, 12vw, 9rem); font-weight: 700; color: var(--gold-light); line-height: 1; }
+.score-label { font-size: 0.78rem; color: rgba(255,255,255,0.4); text-transform: uppercase; letter-spacing: 0.2em; margin-top: 0.5rem; }
+
+/* Rubric breakdown */
+.rubric-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--gray-200); }
+.rubric-item { background: var(--white); padding: 2.5rem 2rem; }
+.rubric-category { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.5rem; }
+.rubric-item h3 { font-family: var(--serif); font-size: 1.1rem; font-weight: 600; color: var(--navy); margin-bottom: 0.5rem; }
+.rubric-score { font-family: var(--serif); font-size: 1.8rem; font-weight: 700; color: var(--navy); margin-bottom: 0.5rem; }
+.rubric-score span { font-size: 1rem; color: var(--gray-400); }
+.score-bar { height: 4px; background: var(--gray-100); margin-bottom: 0.8rem; }
+.score-bar-fill { height: 100%; background: var(--gold); }
+.rubric-desc { font-size: 0.8rem; color: var(--gray-600); line-height: 1.6; }
+
+/* Reviewer quotes */
+.reviewer-cards { display: flex; flex-direction: column; gap: 1px; background: var(--gray-200); }
+.reviewer-card { background: var(--off-white); padding: 3rem 3.5rem; }
+.review-quote { font-family: var(--serif); font-size: clamp(1rem, 1.8vw, 1.25rem); font-style: italic; color: var(--navy); line-height: 1.7; margin-bottom: 1.2rem; }
+.review-meta { font-size: 0.72rem; color: var(--gray-400); text-transform: uppercase; letter-spacing: 0.1em; }
+.review-badge { display: inline-block; background: var(--gold); color: var(--navy); font-size: 0.65rem; font-weight: 700; letter-spacing: 0.12em; padding: 0.3rem 0.7rem; margin-bottom: 1rem; }
+
+/* Key findings */
+.findings-accordion { border-top: 1px solid var(--gray-200); }
+.finding-item { border-bottom: 1px solid var(--gray-200); }
+.finding-header { display: flex; align-items: center; gap: 1.5rem; padding: 1.5rem 0; cursor: pointer; }
+.finding-num { font-family: var(--serif); font-size: 1.8rem; font-weight: 700; color: var(--gray-200); min-width: 60px; }
+.finding-title { font-family: var(--serif); font-size: 1.1rem; font-weight: 600; color: var(--navy); }
+.finding-body { padding: 0 0 1.5rem 75px; font-size: 0.88rem; color: var(--gray-600); line-height: 1.85; }
+.finding-body strong { color: var(--navy); font-weight: 600; }
+
+/* Faculty grid */
+.faculty-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 1px; background: var(--gray-200); }
+.faculty-card { background: var(--white); padding: 1.5rem; }
+.fac-dept { font-size: 0.58rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.3rem; }
+.fac-name { font-size: 0.88rem; font-weight: 600; color: var(--navy); margin-bottom: 0.2rem; }
+.fac-focus { font-size: 0.72rem; color: var(--gray-400); line-height: 1.4; }
+
+/* Award section */
+.award-display { display: grid; grid-template-columns: 1fr 1fr; gap: 0; background: var(--gray-200); }
+.award-cert-side { background: var(--navy); padding: 4rem 3.5rem; display: flex; flex-direction: column; justify-content: center; }
+.award-cert-side .eyebrow { color: var(--gold-light); }
+.award-cert-side h2 { font-family: var(--serif); font-size: clamp(1.8rem, 3vw, 2.5rem); font-weight: 600; color: var(--white); line-height: 1.2; margin-bottom: 1.2rem; }
+.award-cert-side p { font-size: 0.88rem; color: rgba(255,255,255,0.5); line-height: 1.8; margin-bottom: 1.5rem; }
+.award-detail-row { display: flex; align-items: center; gap: 1rem; padding: 0.8rem 0; border-bottom: 1px solid rgba(255,255,255,0.06); }
+.award-detail-row:last-child { border-bottom: none; }
+.adl { font-size: 0.7rem; color: rgba(255,255,255,0.35); text-transform: uppercase; letter-spacing: 0.1em; min-width: 100px; }
+.adv { font-size: 0.85rem; font-weight: 600; color: var(--white); }
+.award-photo-side { background: var(--gray-100); display: flex; align-items: center; justify-content: center; min-height: 400px; position: relative; }
+.award-photo-side img { width: 100%; height: 100%; object-fit: cover; }
+.award-photo-ph { display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--gray-400); font-size: 0.75rem; text-align: center; padding: 3rem; }
+
+@media (max-width: 900px) {
+  .rubric-grid { grid-template-columns: 1fr; }
+  .award-display { grid-template-columns: 1fr; }
+  .faculty-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 600px) {
+  .faculty-grid { grid-template-columns: 1fr; }
+  .reviewer-card { padding: 2rem 1.5rem; }
+  .finding-body { padding-left: 0; }
+}
+</style>
+</head>
+<body>
+
+<nav id="nav"><div class="nav-wrap">
+  <a href="index.html" class="nav-brand"><div class="brand-mark">PSI</div><div class="brand-text">The Pre-Skilling Institute<small>Colorado State University</small></div></a>
+  <nav class="nav-links">
+    <a href="index.html">Home</a><a href="problem.html">The Problem</a><a href="model.html">How It Works</a>
+    <a href="curriculum.html">Curriculum</a><a href="research.html">Research</a><a href="partners.html">Partners</a>
+    <a href="about.html">About</a><a href="about.html#contact" class="nav-cta-link">Get Involved</a>
+  </nav>
+  <button class="hamburger" id="hamburger" onclick="toggleMob()"><span></span><span></span><span></span></button>
+</div></nav>
+<div class="mob-menu" id="mob-menu">
+  <a href="index.html">Home</a><a href="problem.html">The Problem</a><a href="model.html">How It Works</a>
+  <a href="curriculum.html">Curriculum</a><a href="research.html">Research</a><a href="partners.html">Partners</a>
+  <a href="about.html">About</a><a href="about.html#contact">Get Involved</a>
+</div>
+
+<section class="page-hero">
+  <div class="page-hero-grid"></div><div class="page-hero-glow"></div>
+  <div class="wrap">
+    <div class="page-hero-content">
+      <span class="eyebrow eyebrow-white fade-up">Research &amp; Recognition</span>
+      <h1 class="h1 fade-up d1">Peer-Reviewed.<br>Award-Winning.<br>Perfect Score.</h1>
+      <p class="lead lead-white fade-up d2" style="margin-top:1rem;">PSI was validated through rigorous academic research at the MURALS Symposium — and recognized with the Innovation &amp; Entrepreneurship Rising Star Award, the highest distinction in the competition.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SCORE + AWARD -->
+<section class="section-off section">
+  <div class="wrap">
+    <div style="display:grid;grid-template-columns:auto 1fr;gap:3rem;align-items:start;" class="fade-up">
+      <div class="score-display" style="min-width:260px;">
+        <div class="score-big">16</div>
+        <div style="font-family:var(--serif);font-size:1.5rem;color:rgba(255,255,255,0.3);margin:0.3rem 0;">/16</div>
+        <div class="score-label">Perfect Peer Score<br>MURALS Symposium 2026</div>
+        <div style="margin-top:1.5rem;padding-top:1.5rem;border-top:1px solid rgba(255,255,255,0.08);">
+          <div style="font-family:var(--serif);font-size:1.2rem;color:var(--gold-light);">★ Rising Star</div>
+          <div style="font-size:0.65rem;color:rgba(255,255,255,0.35);letter-spacing:0.12em;text-transform:uppercase;margin-top:0.3rem;">Innovation &amp; Entrepreneurship</div>
+        </div>
+      </div>
+      <div>
+        <span class="gold-rule"></span>
+        <span class="eyebrow">The Paper</span>
+        <h2 class="h2" style="margin-bottom:1.2rem;">Rebuilding the Education-to-Employment Pipeline Through a Student-Powered, AI-Integrated Production System</h2>
+        <div class="body-text">
+          <p>Authored by <strong>Abraham Mapatano</strong> and <strong>Ethan Wilkerson</strong> through Colorado State University's Economics Honors Program, this research paper presents PSI as a rigorous, data-backed solution to the structural unemployment crisis facing college graduates — with specific focus on the disproportionate impact on Black students, first-generation students, and underrepresented populations.</p>
+          <p>The paper was submitted to and presented at the <strong>MURALS Symposium</strong> (Multicultural Undergraduate Research, Arts, Leadership and Scholarship) at Colorado State University on March 27, 2026. It received a <strong>perfect score of 16/16</strong> across two independent peer reviewers and earned the <strong>Innovation &amp; Entrepreneurship Rising Star Award</strong>, presented by Dr. Rickey Frierson, Assistant Vice President.</p>
+          <p>Peer reviewers cited the research's compelling personal narrative, its rigor in connecting data to a systemic root cause, and the novelty of the three-layer production model as distinguishing factors in the award decision.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RUBRIC BREAKDOWN -->
+<section class="section">
+  <div class="wrap">
+    <div style="max-width:700px;margin-bottom:3rem;" class="fade-up">
+      <span class="gold-rule"></span>
+      <span class="eyebrow">Scoring Breakdown</span>
+      <h2 class="h2">Maximum Marks Across Every Dimension</h2>
+    </div>
+    <div class="rubric-grid fade-up d1">
+      <div class="rubric-item">
+        <div class="rubric-category">Substance &amp; Depth</div>
+        <h3>Knowledge of Project Content</h3>
+        <div class="rubric-score">2 <span>/ 2</span></div>
+        <div class="score-bar"><div class="score-bar-fill" style="width:100%"></div></div>
+        <p class="rubric-desc">Scholars thoroughly demonstrated extensive knowledge of the project, evidencing deep command of labor economics, workforce data, and the structural unemployment literature.</p>
+      </div>
+      <div class="rubric-item">
+        <div class="rubric-category">Substance &amp; Depth</div>
+        <h3>Relevance / Impact of Idea</h3>
+        <div class="rubric-score">2 <span>/ 2</span></div>
+        <div class="score-bar"><div class="score-bar-fill" style="width:100%"></div></div>
+        <p class="rubric-desc">PSI's idea was assessed as innovative and directly beneficial to the targeted audience — addressing one of the most urgent structural failures in higher education and the modern labor market.</p>
+      </div>
+      <div class="rubric-item">
+        <div class="rubric-category">Layout &amp; Formatting</div>
+        <h3>Presentation Flow and Structure</h3>
+        <div class="rubric-score">2 <span>/ 2</span></div>
+        <div class="score-bar"><div class="score-bar-fill" style="width:100%"></div></div>
+        <p class="rubric-desc">The presentation flowed in logical order and included all appropriate sections. Introduction, methodology, results, and conclusion were all clearly delineated and professionally executed.</p>
+      </div>
+      <div class="rubric-item">
+        <div class="rubric-category">Layout &amp; Formatting</div>
+        <h3>Balance of Words and Visuals</h3>
+        <div class="rubric-score">2 <span>/ 2</span></div>
+        <div class="score-bar"><div class="score-bar-fill" style="width:100%"></div></div>
+        <p class="rubric-desc">The presentation achieved a consistent balance between text and graphics on all slides. High-quality, clearly labeled tables and figures reinforced the quantitative narrative.</p>
+      </div>
+      <div class="rubric-item">
+        <div class="rubric-category">Presentation Skills</div>
+        <h3>Body Language and Audience Engagement</h3>
+        <div class="rubric-score">2 <span>/ 2</span></div>
+        <div class="score-bar"><div class="score-bar-fill" style="width:100%"></div></div>
+        <p class="rubric-desc">Scholars actively engaged the audience. Body language was confident and engaging throughout. Presenters demonstrated command of the material without reading from notes.</p>
+      </div>
+      <div class="rubric-item">
+        <div class="rubric-category">Presentation Skills</div>
+        <h3>Volume and Clarity of Delivery</h3>
+        <div class="rubric-score">2 <span>/ 2</span></div>
+        <div class="score-bar"><div class="score-bar-fill" style="width:100%"></div></div>
+        <p class="rubric-desc">Volume was clear and audible throughout the presentation. Delivery was confident, professional, and accessible to a general academic audience.</p>
+      </div>
+      <div class="rubric-item">
+        <div class="rubric-category">Overall Effectiveness</div>
+        <h3>Presentation Effectiveness</h3>
+        <div class="rubric-score">2 <span>/ 2</span></div>
+        <div class="score-bar"><div class="score-bar-fill" style="width:100%"></div></div>
+        <p class="rubric-desc">The presentation was effective and deepened audience understanding of the material. The overall effectiveness of the scholar's presentation was exceptional across all evaluative criteria.</p>
+      </div>
+      <div class="rubric-item">
+        <div class="rubric-category">Social Justice &amp; Inclusion</div>
+        <h3>Social Justice &amp; Humanities Element</h3>
+        <div class="rubric-score">✓ <span>Yes</span></div>
+        <div class="score-bar"><div class="score-bar-fill" style="width:100%"></div></div>
+        <p class="rubric-desc">The submission examined the impact of oppression and marginalization in our lived experience and the structures that marginalize people by race, class, and social identity. PSI's equity framing was affirmed as central to its mission.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWER QUOTES -->
+<section class="section section-off">
+  <div class="wrap">
+    <div style="max-width:700px;margin-bottom:3rem;" class="fade-up">
+      <span class="gold-rule"></span>
+      <span class="eyebrow">Peer Review Comments</span>
+      <h2 class="h2">What the Reviewers Said</h2>
+    </div>
+    <div class="reviewer-cards fade-up d1">
+      <div class="reviewer-card">
+        <div class="review-badge">Reviewer 1 · Social Science &amp; Humanities</div>
+        <p class="review-quote">"Impressive work &amp; great presentation! This project is crowd to many distracting problems &amp; pick a few nuanced areas — all thought set. Can comment on slides — enjoyed personal narrative to bring it home."</p>
+        <div class="review-meta">Score: 16/16 · Project #62 · The Pre-Skilling Institute · MURALS 2026</div>
+      </div>
+      <div class="reviewer-card">
+        <div class="review-badge">Reviewer 2 · Service Learning &amp; Leadership</div>
+        <p class="review-quote">"Very relevant work &amp; all thought out. Can comment on a few nuanced areas. Enjoyed personal narrative to bring important home. Cream, great work."</p>
+        <div class="review-meta">Score: 16/16 · Project #62 · The Pre-Skilling Institute · MURALS 2026</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KEY FINDINGS -->
+<section class="section">
+  <div class="wrap">
+    <div style="max-width:700px;margin-bottom:3rem;" class="fade-up">
+      <span class="gold-rule"></span>
+      <span class="eyebrow">The Research</span>
+      <h2 class="h2">Key Findings</h2>
+    </div>
+    <div class="findings-accordion fade-up d1">
+      <div class="finding-item">
+        <div class="finding-header">
+          <div class="finding-num">01</div>
+          <div class="finding-title">Degrees Without Proof Fail at the Labor Market</div>
+        </div>
+        <div class="finding-body">
+          <p><strong>54% of graduates are underemployed within one year of graduation.</strong> Credential inflation has reached a tipping point: employers receive thousands of degree-holding applicants and have no reliable signal for which candidates can actually perform. The diploma that once opened doors is now table stakes — necessary but insufficient. PSI addresses this by creating verified portfolio evidence that gives employers a reliable signal beyond the credential.</p>
+        </div>
+      </div>
+      <div class="finding-item">
+        <div class="finding-header">
+          <div class="finding-num">02</div>
+          <div class="finding-title">The Skills Gap Is Widening Faster Than Education Can Respond</div>
+        </div>
+        <div class="finding-body">
+          <p><strong>Employer emphasis on demonstrated skills grew from 1.44% (2015) to 6.63% (2024)</strong> — a 6.6× increase in under a decade. Traditional curriculum cycles operate on 3–5 year revision schedules. This structural lag means universities are always teaching yesterday's skills. PSI creates a real-time feedback mechanism: by tracking what employers actually need from student work, PSI provides universities with live market signal that informs curriculum decisions.</p>
+        </div>
+      </div>
+      <div class="finding-item">
+        <div class="finding-header">
+          <div class="finding-num">03</div>
+          <div class="finding-title">Employers Lose Billions on Preventable Onboarding Costs</div>
+        </div>
+        <div class="finding-body">
+          <p><strong>Employers spend 2.5× more on training 22–25 year olds than experienced workers.</strong> The average cost to hire and train a new employee is $4,700, with a 26-week ramp to productive performance. U.S. companies collectively spend $234 billion annually on corporate training — much of it remediating gaps that a work-integrated education model would have prevented. PSI graduates enter the workforce already productive, dramatically reducing these costs.</p>
+        </div>
+      </div>
+      <div class="finding-item">
+        <div class="finding-header">
+          <div class="finding-num">04</div>
+          <div class="finding-title">Skills-First Pathways Produce Measurably Better Outcomes</div>
+        </div>
+        <div class="finding-body">
+          <p><strong>Graduates of skills-based programs see 48.5% lower unemployment</strong> than those who follow traditional 4-year, credential-only paths. This finding validates PSI's core premise: demonstrable skill production, not credential accumulation, is the strongest predictor of employment outcomes. The research also found that 45% of traditional degree graduates remain unemployed 18 months after graduation — underscoring the urgency of PSI's model.</p>
+        </div>
+      </div>
+      <div class="finding-item">
+        <div class="finding-header">
+          <div class="finding-num">05</div>
+          <div class="finding-title">Early Intervention Dramatically Changes Trajectory</div>
+        </div>
+        <div class="finding-body">
+          <p><strong>Most solutions target students too late</strong> — in their junior or senior year, when career misdirection has already set in and the resume gap is already visible. PSI specifically targets freshmen and sophomores, creating early professional exposure, early income, and early clarity. Students who begin building real professional experience in their first and second year graduate with 2–4 years of portfolio work rather than zero. This compounding effect is PSI's most significant structural advantage over late-stage interventions.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AWARD DISPLAY -->
+<section class="section-dark section">
+  <div class="wrap">
+    <div class="award-display fade-up">
+      <div class="award-cert-side">
+        <span class="eyebrow" style="margin-bottom:1.2rem;">The Award</span>
+        <h2>Innovation &amp; Entrepreneurship Rising Star 2026</h2>
+        <p>Presented at the MURALS Symposium at Colorado State University — the highest honor in the Innovation &amp; Entrepreneurship category, awarded to scholars who demonstrate outstanding research, novel ideas, and real-world impact.</p>
+        <div style="margin-top:1.5rem;">
+          <div class="award-detail-row"><span class="adl">Recipients</span><span class="adv">Abraham Mapatano &amp; Ethan Wilkerson</span></div>
+          <div class="award-detail-row"><span class="adl">Date</span><span class="adv">March 27, 2026</span></div>
+          <div class="award-detail-row"><span class="adl">Presented by</span><span class="adv">Dr. Rickey Frierson, Assistant Vice President</span></div>
+          <div class="award-detail-row"><span class="adl">Institution</span><span class="adv">Colorado State University · MURALS Program</span></div>
+          <div class="award-detail-row"><span class="adl">Score</span><span class="adv" style="color:var(--gold-light);">16 out of 16 — Perfect</span></div>
+        </div>
+      </div>
+      <div class="award-photo-side">
+        <!-- Save award-ceremony.jpg to assets/ folder -->
+        <div class="award-photo-ph">
+          <div style="font-size:3rem;margin-bottom:1rem;">📷</div>
+          <div>award-ceremony.jpg</div>
+          <div style="font-size:0.65rem;margin-top:0.5rem;color:var(--gray-200);">Save to assets/</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FACULTY ADVISORY -->
+<section class="section">
+  <div class="wrap">
+    <div style="max-width:700px;margin-bottom:3rem;" class="fade-up">
+      <span class="gold-rule"></span>
+      <span class="eyebrow">Academic Support</span>
+      <h2 class="h2">PSI-Aligned Faculty at CSU</h2>
+      <p class="lead" style="margin-top:0.8rem;">PSI has identified 30+ CSU faculty and staff aligned with its mission across five domains. This is the long bench — not everyone joins at once, but these are the right minds to draw from.</p>
+    </div>
+    <div class="faculty-grid fade-up d1">
+      <div class="faculty-card">
+        <div class="fac-dept">Entrepreneurship</div>
+        <div class="fac-name">Bert Vermeulen</div>
+        <p class="fac-focus">Systems, execution standards, venture realism</p>
+      </div>
+      <div class="faculty-card">
+        <div class="fac-dept">Entrepreneurship</div>
+        <div class="fac-name">Bailey Banach</div>
+        <p class="fac-focus">Program design, student development, scale</p>
+      </div>
+      <div class="faculty-card">
+        <div class="fac-dept">Entrepreneurship</div>
+        <div class="fac-name">Mark Zurn</div>
+        <p class="fac-focus">Student ventures, applied learning infrastructure</p>
+      </div>
+      <div class="faculty-card">
+        <div class="fac-dept">Entrepreneurship</div>
+        <div class="fac-name">Jordan Lambert</div>
+        <p class="fac-focus">Build-a-thon models, cross-disciplinary execution</p>
+      </div>
+      <div class="faculty-card">
+        <div class="fac-dept">Economics</div>
+        <div class="fac-name">Brad Humphreys</div>
+        <p class="fac-focus">Labor markets, workforce outcomes, signaling</p>
+      </div>
+      <div class="faculty-card">
+        <div class="fac-dept">Economics</div>
+        <div class="fac-name">Stephan Weiler</div>
+        <p class="fac-focus">Regional development, policy, grants</p>
+      </div>
+      <div class="faculty-card">
+        <div class="fac-dept">Economics</div>
+        <div class="fac-name">Michael Young</div>
+        <p class="fac-focus">Applied economics, student research</p>
+      </div>
+      <div class="faculty-card">
+        <div class="fac-dept">College of Business</div>
+        <div class="fac-name">Tiffany Doolittle</div>
+        <p class="fac-focus">Market signaling, growth, applied marketing</p>
+      </div>
+      <div class="faculty-card">
+        <div class="fac-dept">College of Business</div>
+        <div class="fac-name">Melinda Yeung</div>
+        <p class="fac-focus">Teams, leadership, accountability</p>
+      </div>
+      <div class="faculty-card">
+        <div class="fac-dept">Computer Science</div>
+        <div class="fac-name">James Dever</div>
+        <p class="fac-focus">Applied systems, automation thinking</p>
+      </div>
+      <div class="faculty-card">
+        <div class="fac-dept">Education / Assessment</div>
+        <div class="fac-name">Susan Hardin</div>
+        <p class="fac-focus">Adult learning, assessment design</p>
+      </div>
+      <div class="faculty-card">
+        <div class="fac-dept">Institutional</div>
+        <div class="fac-name">Beth Walker</div>
+        <p class="fac-focus">Strategic alignment, institutional sponsorship</p>
+      </div>
+    </div>
+    <p style="font-size:0.78rem;color:var(--gray-400);margin-top:1.5rem;" class="fade-up d2">+ 18 additional faculty identified across honors programs, experiential learning, career services, and computer science departments.</p>
+  </div>
+</section>
+
+<!-- FUTURE RESEARCH -->
+<section class="section section-dark" style="text-align:center;">
+  <div class="wrap-sm fade-up">
+    <span class="gold-rule" style="margin:0 auto 1.5rem;"></span>
+    <span class="eyebrow eyebrow-white">Future Research</span>
+    <h2 class="h2 h2-white" style="margin-bottom:1.2rem;">What We'll Prove Next</h2>
+    <p class="lead lead-white" style="margin-bottom:3rem;max-width:600px;margin-left:auto;margin-right:auto;">PSI's research agenda will track 12–24 month post-graduation placement outcomes within CSU partner systems — building an evidence base for national scaling. Future papers will examine employer satisfaction rates, salary premium for PSI graduates, and long-term career trajectory outcomes.</p>
+    <a href="partners.html" class="btn btn-gold">See the Partner &amp; Funding Strategy →</a>
+  </div>
+</section>
+
+<footer id="footer"><div class="wrap">
+  <div class="footer-grid">
+    <div><div class="footer-brand-wrap"><div class="footer-mark">PSI</div><div class="footer-brand-text">The Pre-Skilling Institute<small>Colorado State University</small></div></div><p class="footer-desc">Transforming education into production before graduation.</p></div>
+    <div class="footer-col"><h4>Explore</h4><ul><li><a href="problem.html">The Problem</a></li><li><a href="model.html">How It Works</a></li><li><a href="curriculum.html">Curriculum</a></li><li><a href="research.html">Research</a></li></ul></div>
+    <div class="footer-col"><h4>Organization</h4><ul><li><a href="partners.html">Partners</a></li><li><a href="about.html">About</a></li><li><a href="about.html#contact">Contact</a></li></ul></div>
+    <div class="footer-col"><h4>Recognition</h4><ul><li><a href="research.html">MURALS 2026</a></li><li><a href="research.html">Score: 16/16</a></li><li><a href="partners.html#grants">Grants</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><p>© 2026 The Pre-Skilling Institute · Abraham Mapatano &amp; Ethan Wilkerson</p><p>CSU City College of Business</p></div>
+</div></footer>
+<script src="shared.js"></script>
+</body>
+</html>

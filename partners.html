@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Partners & Funding | Pre-Skilling Institute</title>
+<meta name="description" content="PSI's funding strategy, donor map, tech giant partnerships, and competition pipeline for 2026–27." />
+<link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="shared.css" />
+<style>
+/* Donor tiers */
+.donor-tiers { display: flex; flex-direction: column; gap: 1px; background: var(--gray-200); }
+.donor-tier { background: var(--white); padding: 3rem; display: grid; grid-template-columns: 280px 1fr auto; gap: 2.5rem; align-items: start; transition: background 0.2s; }
+.donor-tier:hover { background: var(--off-white); }
+.tier-label-wrap {}
+.tier-letter { font-family: var(--serif); font-size: 3rem; font-weight: 700; color: var(--gray-100); line-height: 1; margin-bottom: 0.5rem; }
+.tier-name { font-family: var(--serif); font-size: 1.15rem; font-weight: 600; color: var(--navy); margin-bottom: 0.3rem; }
+.tier-why { font-size: 0.75rem; color: var(--gray-400); font-style: italic; }
+.tier-examples { }
+.tier-examples-label { font-size: 0.62rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.8rem; }
+.org-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1rem; }
+.org-chip { font-size: 0.72rem; font-weight: 500; color: var(--navy); background: var(--off-white); border: 1px solid var(--gray-100); padding: 0.25rem 0.7rem; }
+.tier-detail { font-size: 0.82rem; color: var(--gray-600); line-height: 1.75; }
+.tier-funding { text-align: right; flex-shrink: 0; }
+.tf-range { font-family: var(--serif); font-size: 1.3rem; font-weight: 700; color: var(--navy); white-space: nowrap; }
+.tf-label { font-size: 0.65rem; color: var(--gray-400); text-transform: uppercase; letter-spacing: 0.1em; margin-top: 0.2rem; }
+
+/* Tech giant cards */
+.tech-giant-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.06); }
+.tg-card { padding: 3rem 2.5rem; background: rgba(10,22,40,0.9); transition: background 0.3s; }
+.tg-card:hover { background: rgba(27,58,92,0.5); }
+.tg-company { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.8rem; }
+.tg-card h3 { font-family: var(--serif); font-size: 1.15rem; font-weight: 600; color: var(--white); margin-bottom: 1rem; }
+.tg-items li { font-size: 0.8rem; color: rgba(255,255,255,0.45); padding: 0.35rem 0; display: flex; gap: 0.7rem; border-bottom: 1px solid rgba(255,255,255,0.04); }
+.tg-items li:last-child { border-bottom: none; }
+.tg-items li::before { content: '→'; color: var(--gold); flex-shrink: 0; }
+
+/* Competitions table */
+.comp-table { width: 100%; border-collapse: collapse; }
+.comp-table th { text-align: left; padding: 0.9rem 1.2rem; background: var(--navy); color: var(--white); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em; }
+.comp-table td { padding: 1rem 1.2rem; font-size: 0.82rem; border-bottom: 1px solid var(--gray-100); vertical-align: top; color: var(--gray-600); }
+.comp-table td:first-child { font-weight: 600; color: var(--navy); }
+.comp-table tr:last-child td { border-bottom: none; }
+.prize-tag { display: inline-block; background: rgba(184,146,42,0.12); color: var(--gold); font-size: 0.65rem; font-weight: 700; padding: 0.2rem 0.5rem; letter-spacing: 0.08em; }
+.priority-tag { display: inline-block; font-size: 0.6rem; font-weight: 700; padding: 0.2rem 0.5rem; text-transform: uppercase; letter-spacing: 0.08em; }
+.priority-high { background: #fff2e8; color: #B85C00; }
+.priority-med  { background: #f0f4ff; color: #1B3A5C; }
+
+/* What PSI emphasizes */
+.emphasis-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 1px; background: var(--gray-200); }
+.em-card { background: var(--white); padding: 2.5rem; }
+.em-icon { font-size: 1.8rem; margin-bottom: 1rem; }
+.em-title { font-family: var(--serif); font-size: 1.1rem; font-weight: 600; color: var(--navy); margin-bottom: 0.6rem; }
+.em-body { font-size: 0.84rem; color: var(--gray-600); line-height: 1.75; }
+
+@media (max-width: 1024px) {
+  .donor-tier { grid-template-columns: 1fr 1fr; }
+  .tier-letter { font-size: 2.5rem; }
+  .tech-giant-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 768px) {
+  .donor-tier { grid-template-columns: 1fr; }
+  .tier-funding { text-align: left; }
+  .tech-giant-grid { grid-template-columns: 1fr; }
+  .emphasis-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<nav id="nav"><div class="nav-wrap">
+  <a href="index.html" class="nav-brand"><div class="brand-mark">PSI</div><div class="brand-text">The Pre-Skilling Institute<small>Colorado State University</small></div></a>
+  <nav class="nav-links">
+    <a href="index.html">Home</a><a href="problem.html">The Problem</a><a href="model.html">How It Works</a>
+    <a href="curriculum.html">Curriculum</a><a href="research.html">Research</a><a href="partners.html">Partners</a>
+    <a href="about.html">About</a><a href="about.html#contact" class="nav-cta-link">Get Involved</a>
+  </nav>
+  <button class="hamburger" id="hamburger" onclick="toggleMob()"><span></span><span></span><span></span></button>
+</div></nav>
+<div class="mob-menu" id="mob-menu">
+  <a href="index.html">Home</a><a href="problem.html">The Problem</a><a href="model.html">How It Works</a>
+  <a href="curriculum.html">Curriculum</a><a href="research.html">Research</a><a href="partners.html">Partners</a>
+  <a href="about.html">About</a><a href="about.html#contact">Get Involved</a>
+</div>
+
+<section class="page-hero">
+  <div class="page-hero-grid"></div><div class="page-hero-glow"></div>
+  <div class="wrap">
+    <div class="page-hero-content">
+      <span class="eyebrow eyebrow-white fade-up">Partners &amp; Funding</span>
+      <h1 class="h1 fade-up d1">Every Funder Type<br>Has a Reason<br>to Back PSI.</h1>
+      <p class="lead lead-white fade-up d2" style="margin-top:1rem;">PSI sits at the intersection of workforce equity, economic development, and AI preparedness — a rare alignment that speaks to foundations, government agencies, employers, and tech giants simultaneously.</p>
+    </div>
+  </div>
+</section>
+
+<!-- DONOR MAP -->
+<section class="section" id="donors">
+  <div class="wrap">
+    <div style="max-width:700px;margin-bottom:3rem;" class="fade-up">
+      <span class="gold-rule"></span>
+      <span class="eyebrow">The Donor Map</span>
+      <h2 class="h2">Who Will Fund PSI</h2>
+      <p class="lead" style="margin-top:0.8rem;">Each funder type has different motivations — and PSI fits all of them. The strategy is to activate multiple funding streams simultaneously, with foundations as the anchor and government grants as the backbone.</p>
+    </div>
+    <div class="donor-tiers fade-up d1">
+      <div class="donor-tier">
+        <div class="tier-label-wrap">
+          <div class="tier-letter">A</div>
+          <div class="tier-name">Foundations &amp; Philanthropy</div>
+          <div class="tier-why">Long-term anchor funders</div>
+        </div>
+        <div class="tier-examples">
+          <div class="tier-examples-label">Target Funders</div>
+          <div class="org-chips">
+            <span class="org-chip">Lumina Foundation</span>
+            <span class="org-chip">Gates Foundation</span>
+            <span class="org-chip">Walton Family Foundation</span>
+            <span class="org-chip">Strada Education Network</span>
+            <span class="org-chip">Google.org</span>
+            <span class="org-chip">Knight Foundation</span>
+            <span class="org-chip">Anschutz Foundation</span>
+            <span class="org-chip">Charles Koch Foundation</span>
+          </div>
+          <p class="tier-detail">These funders care deeply about workforce readiness, education access, apprenticeships, equity in the labor market, and automation's impact on youth — all of which PSI addresses directly. Activated after the pilot shows results.</p>
+        </div>
+        <div class="tier-funding">
+          <div class="tf-range">$50K–$500K</div>
+          <div class="tf-label">Per grant cycle</div>
+        </div>
+      </div>
+      <div class="donor-tier">
+        <div class="tier-label-wrap">
+          <div class="tier-letter">B</div>
+          <div class="tier-name">State &amp; Federal Grants</div>
+          <div class="tier-why">The highest-volume funding pathway</div>
+        </div>
+        <div class="tier-examples">
+          <div class="tier-examples-label">Grant Programs</div>
+          <div class="org-chips">
+            <span class="org-chip">CO Workforce Development Council</span>
+            <span class="org-chip">Skill Advance Colorado</span>
+            <span class="org-chip">DOL Apprenticeship Grants</span>
+            <span class="org-chip">EDA Build Back Better</span>
+            <span class="org-chip">Youth Apprenticeship Demonstration</span>
+          </div>
+          <p class="tier-detail">PSI's apprenticeship model and equity focus align precisely with federal and state workforce development priorities. Colorado's trades and small business labor shortage creates particular alignment with state-level grants.</p>
+        </div>
+        <div class="tier-funding">
+          <div class="tf-range">$100K–$1M</div>
+          <div class="tf-label">Over program lifetime</div>
+        </div>
+      </div>
+      <div class="donor-tier">
+        <div class="tier-label-wrap">
+          <div class="tier-letter">C</div>
+          <div class="tier-name">Trades Unions &amp; Industry</div>
+          <div class="tier-why">Labor supply problem = PSI's solution</div>
+        </div>
+        <div class="tier-examples">
+          <div class="tier-examples-label">Target Sectors</div>
+          <div class="org-chips">
+            <span class="org-chip">HVAC Associations</span>
+            <span class="org-chip">Electrical Contractors</span>
+            <span class="org-chip">Construction &amp; Builders</span>
+            <span class="org-chip">Plumbing Unions</span>
+            <span class="org-chip">Carpenters &amp; Welders</span>
+          </div>
+          <p class="tier-detail">Trades unions and associations will write checks because PSI solves their number one problem: labor supply. If PSI solves their labor shortage, they will fund pathways that feed them. This creates a direct incentive alignment without grant dependency.</p>
+        </div>
+        <div class="tier-funding">
+          <div class="tf-range">$5K–$50K</div>
+          <div class="tf-label">Per partner</div>
+        </div>
+      </div>
+      <div class="donor-tier">
+        <div class="tier-label-wrap">
+          <div class="tier-letter">D</div>
+          <div class="tier-name">Local Business Sponsors</div>
+          <div class="tier-why">Direct access to talent = direct value</div>
+        </div>
+        <div class="tier-examples">
+          <div class="tier-examples-label">Business Categories</div>
+          <div class="org-chips">
+            <span class="org-chip">Automation clients</span>
+            <span class="org-chip">Marketing clients</span>
+            <span class="org-chip">CRM &amp; systems clients</span>
+            <span class="org-chip">Digital modernization</span>
+            <span class="org-chip">Northern Colorado SMBs</span>
+          </div>
+          <p class="tier-detail">Businesses that receive PSI student services — automation, marketing, CRM — will willingly sponsor cohorts or pay PSI a fee ($250–$750 per student) to access pre-vetted talent. This creates a self-sustaining revenue model alongside philanthropic funding.</p>
+        </div>
+        <div class="tier-funding">
+          <div class="tf-range">$250–$750</div>
+          <div class="tf-label">Per student / project</div>
+        </div>
+      </div>
+      <div class="donor-tier">
+        <div class="tier-label-wrap">
+          <div class="tier-letter">E</div>
+          <div class="tier-name">High-Net-Worth Donors</div>
+          <div class="tier-why">Colorado's impact-oriented wealth</div>
+        </div>
+        <div class="tier-examples">
+          <div class="tier-examples-label">What They Fund</div>
+          <div class="org-chips">
+            <span class="org-chip">Youth advancement</span>
+            <span class="org-chip">Innovative education models</span>
+            <span class="org-chip">Community uplift</span>
+            <span class="org-chip">Future of work solutions</span>
+            <span class="org-chip">Colorado + CSU anchored</span>
+          </div>
+          <p class="tier-detail">Wealthy individuals are drawn to mission-driven innovation in education and workforce development — especially when anchored to a prestigious Colorado institution. The CSU association provides legitimacy and the equity mission provides emotional resonance.</p>
+        </div>
+        <div class="tier-funding">
+          <div class="tf-range">$5K–$100K</div>
+          <div class="tf-label">Per donor</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT PSI MUST EMPHASIZE -->
+<section class="section section-off">
+  <div class="wrap">
+    <div style="max-width:700px;margin-bottom:3rem;" class="fade-up">
+      <span class="gold-rule"></span>
+      <span class="eyebrow">Messaging Strategy</span>
+      <h2 class="h2">What PSI Emphasizes to Each Funder Type</h2>
+    </div>
+    <div class="emphasis-grid fade-up d1">
+      <div class="em-card">
+        <div class="em-icon">📈</div>
+        <div class="em-title">Economic Mobility</div>
+        <p class="em-body">PSI moves students from low-opportunity backgrounds into high-skill roles or apprenticeships. For equity-focused foundations and government programs, this is the central message: PSI interrupts the cycle of structural unemployment at its source.</p>
+      </div>
+      <div class="em-card">
+        <div class="em-icon">🏗️</div>
+        <div class="em-title">Workforce Shortage Solutions</div>
+        <p class="em-body">Colorado's trades and small businesses are starving for labor. PSI solves this by creating a pipeline of work-ready students who graduate prepared to contribute immediately. For industry partners and trades associations, this is the value proposition.</p>
+      </div>
+      <div class="em-card">
+        <div class="em-icon">🤖</div>
+        <div class="em-title">Automation &amp; Future of Work Readiness</div>
+        <p class="em-body">Funders at the frontier of technology — Google.org, OpenAI's impact programs, Microsoft Philanthropies — love models preparing youth for an AI-integrated world. PSI's tool-fluency curriculum is specifically designed for this argument.</p>
+      </div>
+      <div class="em-card">
+        <div class="em-icon">🏛️</div>
+        <div class="em-title">University Partnership (Legitimacy)</div>
+        <p class="em-body">Being anchored to Colorado State University provides instant institutional credibility. PSI is not a startup — it is a university-aligned nonprofit solving a documented problem with peer-reviewed research. This legitimacy unlocks doors that independent nonprofits cannot reach.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TECH GIANT STRATEGY -->
+<section class="section section-dark">
+  <div class="wrap">
+    <div style="max-width:700px;margin-bottom:3rem;" class="fade-up">
+      <span class="gold-rule"></span>
+      <span class="eyebrow eyebrow-white">Big Tech Integration</span>
+      <h2 class="h2 h2-white">PSI Is Not Using Big Tech — PSI Is Solving Their Problem</h2>
+      <p class="lead lead-white" style="margin-top:0.8rem;">The same playbook used by Code.org (Microsoft + Amazon), Girls Who Code (Google + Deloitte), Khan Academy (OpenAI), and Year Up (Amazon Career Choice). PSI enters the same orbit.</p>
+    </div>
+    <div class="tech-giant-grid fade-up d1">
+      <div class="tg-card">
+        <div class="tg-company">OpenAI</div>
+        <h3>AI Literacy &amp; Integration Partner</h3>
+        <ul class="tg-items">
+          <li>Official "AI Literacy for the American Workforce" certification</li>
+          <li>Prompt engineering curriculum integration</li>
+          <li>Custom GPT workflow training</li>
+          <li>API fundamentals for business automation</li>
+          <li>OpenAI Nonprofit Program access</li>
+        </ul>
+      </div>
+      <div class="tg-card">
+        <div class="tg-company">Google</div>
+        <h3>Data &amp; Career Certification Partner</h3>
+        <ul class="tg-items">
+          <li>Google Career Certificates (free for nonprofits)</li>
+          <li>Data analytics certification pathways</li>
+          <li>Google.org grant funding ($50K–$500K range)</li>
+          <li>Google Ads and Workspace certification</li>
+          <li>Grow with Google program alignment</li>
+        </ul>
+      </div>
+      <div class="tg-card">
+        <div class="tg-company">Microsoft</div>
+        <h3>Cloud &amp; Systems Infrastructure</h3>
+        <ul class="tg-items">
+          <li>Microsoft Philanthropies nonprofit discount</li>
+          <li>Azure AI certifications (AI-900, DP-900)</li>
+          <li>Power Platform training and tools</li>
+          <li>MS Learn structured curriculum pathways</li>
+          <li>Microsoft TEALS program alignment</li>
+        </ul>
+      </div>
+      <div class="tg-card">
+        <div class="tg-company">Amazon</div>
+        <h3>Cloud &amp; Workforce Pipeline</h3>
+        <ul class="tg-items">
+          <li>AWS re/Start workforce training partnership</li>
+          <li>Amazon Career Choice program alignment</li>
+          <li>AWS Nonprofit program (free cloud credits)</li>
+          <li>Cloud Practitioner certification pathway</li>
+          <li>Workforce development grant access</li>
+        </ul>
+      </div>
+      <div class="tg-card">
+        <div class="tg-company">Salesforce</div>
+        <h3>CRM &amp; Business Operations</h3>
+        <ul class="tg-items">
+          <li>Salesforce.org nonprofit program</li>
+          <li>Trailhead free certification platform</li>
+          <li>CRM Administrator and Developer pathways</li>
+          <li>Nonprofit Cloud infrastructure (free license)</li>
+          <li>Salesforce Talent Alliance hiring pipeline</li>
+        </ul>
+      </div>
+      <div class="tg-card">
+        <div class="tg-company">Meta / LinkedIn</div>
+        <h3>Marketing &amp; Talent Intelligence</h3>
+        <ul class="tg-items">
+          <li>Meta Blueprint marketing certification (free)</li>
+          <li>LinkedIn Learning for nonprofits</li>
+          <li>LinkedIn Workforce Intelligence data access</li>
+          <li>Blueprint ads training for Growth track students</li>
+          <li>Employer-facing talent portal visibility</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPETITIONS & GRANTS -->
+<section class="section" id="grants">
+  <div class="wrap">
+    <div style="max-width:700px;margin-bottom:3rem;" class="fade-up">
+      <span class="gold-rule"></span>
+      <span class="eyebrow">2026–27 Competition Pipeline</span>
+      <h2 class="h2">PSI's Prize &amp; Grant Calendar</h2>
+      <p class="lead" style="margin-top:0.8rem;">Beyond philanthropic funding, PSI is positioned to compete for — and win — significant prize funding through the CSU and Northern Colorado competition ecosystem.</p>
+    </div>
+    <div class="fade-up d1" style="overflow-x:auto;">
+      <table class="comp-table">
+        <thead>
+          <tr><th>Competition</th><th>Host</th><th>Prize / Value</th><th>Format</th><th>Priority</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>I4E Startup Showcase</td>
+            <td>CSU Institute for Entrepreneurship</td>
+            <td><span class="prize-tag">$13,000+</span> ($5K first place)</td>
+            <td>Live pitch, annual (April)</td>
+            <td><span class="priority-tag priority-high">Highest Priority</span></td>
+          </tr>
+          <tr>
+            <td>CSU Demo Day — Innovation Showcase</td>
+            <td>CSU Strata / Innovate CSU Week</td>
+            <td><span class="prize-tag">$1,000–$1,500</span> per award</td>
+            <td>Poster presentation</td>
+            <td><span class="priority-tag priority-high">High Priority</span></td>
+          </tr>
+          <tr>
+            <td>Daniels Fund Ethics Competition</td>
+            <td>CSU College of Business</td>
+            <td>Network + grant pipeline access</td>
+            <td>Case competition, Spring</td>
+            <td><span class="priority-tag priority-med">Brand Builder</span></td>
+          </tr>
+          <tr>
+            <td>Sherman Miller Case Competition</td>
+            <td>CSU College of Business</td>
+            <td>Network + institutional credibility</td>
+            <td>Leadership/org challenge</td>
+            <td><span class="priority-tag priority-med">Medium Priority</span></td>
+          </tr>
+          <tr>
+            <td>Rocky Mountain HR Case Competition</td>
+            <td>CSU College of Business (regional)</td>
+            <td>Network + multi-university exposure</td>
+            <td>15-min presentation + Q&amp;A</td>
+            <td><span class="priority-tag priority-med">Medium Priority</span></td>
+          </tr>
+          <tr>
+            <td>MURALS Symposium</td>
+            <td>CSU Multicultural Programs</td>
+            <td>Recognition + Rising Star Award ✓</td>
+            <td>Research presentation</td>
+            <td><span class="priority-tag priority-high">Won 2026</span></td>
+          </tr>
+          <tr>
+            <td>Anschutz Foundation Grants</td>
+            <td>Anschutz Foundation (Colorado)</td>
+            <td><span class="prize-tag">$50K–$250K</span> per cycle</td>
+            <td>Grant application</td>
+            <td><span class="priority-tag priority-high">Post-Pilot Target</span></td>
+          </tr>
+          <tr>
+            <td>DOL Youth Apprenticeship Demo Grant</td>
+            <td>US Department of Labor</td>
+            <td><span class="prize-tag">$100K–$1M</span></td>
+            <td>Federal grant application</td>
+            <td><span class="priority-tag priority-high">High Priority</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- EMPLOYER PARTNER TYPES -->
+<section class="section section-off">
+  <div class="wrap">
+    <div style="max-width:700px;margin-bottom:3rem;" class="fade-up">
+      <span class="gold-rule"></span>
+      <span class="eyebrow">Employer Partners</span>
+      <h2 class="h2">Who PSI Recruits as Employer Partners</h2>
+    </div>
+    <div class="card-grid fade-up d1">
+      <div class="card">
+        <div class="card-badge card-badge-gold">Primary</div>
+        <h3>HVAC &amp; Trades Companies</h3>
+        <p>Colorado's trades sector is the most acute labor shortage market. PSI's Automation and Operations tracks are specifically valuable to HVAC, plumbing, and electrical companies seeking to modernize operations and attract next-generation talent.</p>
+      </div>
+      <div class="card">
+        <div class="card-badge">Growth</div>
+        <h3>Marketing &amp; Digital Agencies</h3>
+        <p>Agencies benefit immediately from PSI's Growth &amp; Marketing track students — live client work, campaign execution, and analytics reporting under professional supervision. PSI's agency model is purpose-built for this partnership.</p>
+      </div>
+      <div class="card">
+        <div class="card-badge">Growth</div>
+        <h3>Tech &amp; SaaS Companies</h3>
+        <p>Companies seeking automation, CRM architecture, or analytics support can engage PSI's Automation and Analytics track students on real projects — receiving quality output at accessible rates while building a future hiring pipeline.</p>
+      </div>
+      <div class="card">
+        <div class="card-badge">Strategic</div>
+        <h3>Nonprofits &amp; Social Enterprises</h3>
+        <p>Nonprofits often lack budget for professional marketing and operations support. PSI creates a natural partnership: students gain real-world experience while nonprofits receive high-quality deliverables. The social mission creates strong alignment.</p>
+      </div>
+      <div class="card">
+        <div class="card-badge">Strategic</div>
+        <h3>Local &amp; Regional SMBs</h3>
+        <p>Small and medium businesses across Northern Colorado represent PSI's most accessible employer partner base. Through sponsorship fees ($250–$750/student), they gain access to motivated student talent while funding PSI's operational costs.</p>
+      </div>
+      <div class="card">
+        <div class="card-badge">Aspirational</div>
+        <h3>Enterprise &amp; Fortune 500</h3>
+        <p>Larger companies gain brand presence with the next generation, access to pre-vetted talent, and a recruitment pipeline from PSI's top performers. The post-pilot phase will target enterprise partnerships with formal hiring commitments.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-dark" style="text-align:center;">
+  <div class="wrap-sm fade-up">
+    <span class="gold-rule" style="margin:0 auto 1.5rem;"></span>
+    <h2 class="h2 h2-white" style="margin-bottom:1rem;">Ready to Partner with PSI?</h2>
+    <p class="lead lead-white" style="margin-bottom:2.5rem;max-width:500px;margin-left:auto;margin-right:auto;">Whether you're a foundation, an employer, a university department, or a government agency — reach out to explore how PSI can serve your mission.</p>
+    <a href="about.html#contact" class="btn btn-gold">Get in Touch →</a>
+  </div>
+</section>
+
+<footer id="footer"><div class="wrap">
+  <div class="footer-grid">
+    <div><div class="footer-brand-wrap"><div class="footer-mark">PSI</div><div class="footer-brand-text">The Pre-Skilling Institute<small>Colorado State University</small></div></div><p class="footer-desc">Transforming education into production before graduation.</p></div>
+    <div class="footer-col"><h4>Explore</h4><ul><li><a href="problem.html">The Problem</a></li><li><a href="model.html">How It Works</a></li><li><a href="curriculum.html">Curriculum</a></li><li><a href="research.html">Research</a></li></ul></div>
+    <div class="footer-col"><h4>Organization</h4><ul><li><a href="partners.html">Partners</a></li><li><a href="about.html">About</a></li><li><a href="about.html#contact">Contact</a></li></ul></div>
+    <div class="footer-col"><h4>Recognition</h4><ul><li><a href="research.html">MURALS 2026</a></li><li><a href="research.html">Score: 16/16</a></li><li><a href="partners.html#grants">Grants</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><p>© 2026 The Pre-Skilling Institute · Abraham Mapatano &amp; Ethan Wilkerson</p><p>CSU City College of Business</p></div>
+</div></footer>
+<script src="shared.js"></script>
+</body>
+</html>
